@@ -55,10 +55,10 @@ const Portfolio = () => {
     <section id="work" className="py-20 bg-background">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
             Featured Work
           </h2>
-          <p className="text-xl text-white/90 max-w-2xl mx-auto">
+          <p className="text-xl text-foreground/90 max-w-2xl mx-auto">
             A showcase of my recent projects and creative solutions
           </p>
         </div>
@@ -76,8 +76,8 @@ const Portfolio = () => {
                   className="w-full h-64 object-cover smooth-transition group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 smooth-transition">
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <span className="text-sm bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
+                  <div className="absolute bottom-4 left-4 right-4 text-foreground">
+                    <span className="text-sm bg-foreground/20 backdrop-blur-sm px-3 py-1 rounded-full">
                       {item.category}
                     </span>
                   </div>

@@ -13,7 +13,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="py-20 bg-background text-white relative overflow-hidden"
+      className="py-20 bg-background text-foreground relative overflow-hidden"
     >
       {/* Background image */}
       <div
@@ -52,7 +52,7 @@ const About = () => {
               {skills.map((skill, index) => (
                 <div
                   key={skill}
-                  className={`bg-background border border-white rounded-lg p-4 text-center slide-up delay-${index * 100 + 200}`}
+                  className={`bg-background border border-foreground/20 rounded-lg p-4 text-center slide-up delay-${index * 100 + 200}`}
                 >
                   <span className="text-sm font-medium text-foreground">{skill}</span>
                 </div>
@@ -63,11 +63,11 @@ const About = () => {
         {/* Profile Card */}
         <div className="slide-up delay-300 mb-10 md:mb-0 order-1 md:order-2">
           <div className="relative">
-            <div className="w-80 h-80 mx-auto bg-gradient-to-br from-primary to-purple-600 rounded-3xl rotate-6 float-animation"></div>
+            <div className="w-80 h-80 mx-auto gradient-bg rounded-3xl rotate-6 float-animation"></div>
             <div className="absolute inset-0 w-80 h-80 mx-auto bg-background rounded-3xl -rotate-3 shadow-2xl flex items-center justify-center border">
               <div className="text-center">
-                <div className="w-24 h-24 border-2 border-purple-500 rounded-xl mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-white text-2xl font-bold">EA</span>
+                <div className="w-24 h-24 border-2 border-primary rounded-xl mx-auto mb-4 flex items-center justify-center">
+                  <span className="text-foreground text-2xl font-bold">EA</span>
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Emeku Abel</h3>
                 <p className="text-muted-foreground">Creative Designer</p>

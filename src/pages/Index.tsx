@@ -7,14 +7,14 @@ import Footer from "../components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <main className="min-h-screen flex flex-col">
       <Navigation />
       <Hero />
       <Portfolio />
       <About />
       <Contact />
       <Footer />
-    </div>
+    </main>
   );
 };
 

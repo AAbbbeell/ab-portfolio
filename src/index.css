@@ -143,14 +143,6 @@ All colors MUST be HSL.
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-
-.text-gradient {
- color: #D6C9C9; 
- background-image: radial-gradient(circle, #D6C9C9 62%, #0C001F 100%); 
- background-clip: text; 
- -webkit-background-clip: text; 
- -webkit-text-fill-color: transparent; 
-}
   
   .gradient-bg {
     background: var(--gradient-hero);

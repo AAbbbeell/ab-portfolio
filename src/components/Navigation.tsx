@@ -27,7 +27,7 @@ const Navigation = () => {
     >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className=" text-white text-white px-8 py-3 rounded-md">
+          <div className="text-foreground font-semibold px-8 py-3 rounded-md">
             Abconnect
           </div>
           
@@ -36,7 +36,7 @@ const Navigation = () => {
               <button
                 key={item}
                 onClick={() => scrollToSection(item.toLowerCase())}
-                className="text-white hover:text-primary smooth-transition font-medium"
+                className="text-foreground hover:text-primary smooth-transition font-medium"
               >
                 {item}
               </button>
