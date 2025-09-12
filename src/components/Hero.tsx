@@ -35,7 +35,7 @@ const Hero = () => {
         </div>
         
         <div className="slide-up delay-200">
-          <p className="text-xl md:text-2xl mb-8 text-white/80 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl mb-8 text-white/90 max-w-3xl mx-auto leading-relaxed">
             Crafting beautiful digital experiences through innovative design and creative storytelling
           </p>
         </div>

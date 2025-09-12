@@ -27,8 +27,8 @@ const Navigation = () => {
     >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className="font-bold text-xl gradient-text">
-            Portfolio
+          <div className=" text-white text-white px-8 py-3 rounded-md">
+            Abconnect
           </div>
           
           <div className="hidden md:flex items-center space-x-8">
