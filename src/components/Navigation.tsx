@@ -5,7 +5,7 @@ const Navigation = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 1);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -36,19 +36,12 @@ const Navigation = () => {
               <button
                 key={item}
                 onClick={() => scrollToSection(item.toLowerCase())}
-                className="text-muted-foreground hover:text-primary smooth-transition font-medium"
+                className="text-white hover:text-primary smooth-transition font-medium"
               >
                 {item}
               </button>
             ))}
           </div>
-          
-          <button
-            onClick={() => scrollToSection('contact')}
-            className="bg-primary text-primary-foreground px-6 py-2 rounded-full hover:bg-primary/90 smooth-transition"
-          >
-            Let's Talk
-          </button>
         </div>
       </div>
     </nav>

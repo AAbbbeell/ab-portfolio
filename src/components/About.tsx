@@ -9,7 +9,7 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="py-20 bg-secondary">
+    <section id="about" className="py-20 ">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="slide-up">
@@ -46,9 +46,9 @@ const About = () => {
               <div className="absolute inset-0 w-80 h-80 mx-auto bg-background rounded-3xl -rotate-3 shadow-2xl flex items-center justify-center">
                 <div className="text-center">
                   <div className="w-24 h-24 gradient-bg rounded-full mx-auto mb-4 flex items-center justify-center">
-                    <span className="text-white text-2xl font-bold">JD</span>
+                    <span className="text-white text-2xl font-bold">EA</span>
                   </div>
-                  <h3 className="text-xl font-semibold mb-2">Jane Doe</h3>
+                  <h3 className="text-xl font-semibold mb-2">Emeku Abel</h3>
                   <p className="text-muted-foreground">Creative Designer</p>
                 </div>
               </div>

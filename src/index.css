@@ -8,8 +8,8 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --background: 0 0% 0%;      /* Black */
+    --foreground: 0 0% 100%;    /* White */
 
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
@@ -161,7 +161,7 @@ All colors MUST be HSL.
   
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
+    50% { transform: translateY(3px); }
   }
   
   /* Slide in animations */
