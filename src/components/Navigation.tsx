@@ -2,23 +2,10 @@ import { useState, useEffect } from 'react';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100);
-      
-      // Update active section based on scroll position
-      const sections = ['home', 'about', 'work', 'contact'];
-      const current = sections.find(section => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
-        }
-        return false;
-      });
-      if (current) setActiveSection(current);
+      setIsScrolled(window.scrollY > 50);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -30,83 +17,41 @@ const Navigation = () => {
     element?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const navItems = [
-    { id: 'home', label: 'Home', icon: '🏠' },
-    { id: 'about', label: 'About', icon: '👨‍💻' },
-    { id: 'work', label: 'Work', icon: '💼' },
-    { id: 'contact', label: 'Contact', icon: '📧' }
-  ];
-
   return (
-    <>
-      {/* Floating Navigation */}
-      <nav className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-500 ${
-        isScrolled ? 'scale-100 opacity-100' : 'scale-95 opacity-90'
-      }`}>
-        <div className="bg-background/10 backdrop-blur-xl border border-purple-accent/20 rounded-full px-8 py-4 shadow-lg">
-          <div className="flex items-center space-x-8">
-            {navItems.map((item) => (
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-background/80 backdrop-blur-lg border-b border-border'
+          : 'bg-transparent'
+      }`}
+    >
+      <div className="container mx-auto px-6 py-4">
+        <div className="flex items-center justify-between">
+          <div className="font-bold text-xl gradient-text">
+            Portfolio
+          </div>
+          
+          <div className="hidden md:flex items-center space-x-8">
+            {['Home', 'About', 'Work', 'Contact'].map((item) => (
               <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`relative flex flex-col items-center space-y-1 transition-all duration-300 group ${
-                  activeSection === item.id 
-                    ? 'text-primary scale-110' 
-                    : 'text-muted-foreground hover:text-primary hover:scale-105'
-                }`}
+                key={item}
+                onClick={() => scrollToSection(item.toLowerCase())}
+                className="text-muted-foreground hover:text-primary smooth-transition font-medium"
               >
-                <span className="text-lg">{item.icon}</span>
-                <span className="text-xs font-medium">{item.label}</span>
-                {activeSection === item.id && (
-                  <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary rounded-full animate-pulse" />
-                )}
+                {item}
               </button>
             ))}
           </div>
-        </div>
-      </nav>
-
-      {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50">
-        <div className="bg-background/10 backdrop-blur-xl border border-purple-accent/20 rounded-full px-6 py-3 shadow-lg">
-          <div className="flex items-center space-x-6">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`relative flex flex-col items-center transition-all duration-300 ${
-                  activeSection === item.id 
-                    ? 'text-primary scale-110' 
-                    : 'text-muted-foreground hover:text-primary'
-                }`}
-              >
-                <span className="text-xl">{item.icon}</span>
-                {activeSection === item.id && (
-                  <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary rounded-full animate-pulse" />
-                )}
-              </button>
-            ))}
-          </div>
-        </div>
-      </nav>
-
-      {/* Logo in top corner */}
-      <div className="fixed top-6 left-6 z-40">
-        <div className="font-bold text-2xl gradient-text cursor-pointer" onClick={() => scrollToSection('home')}>
-          Portfolio
+          
+          <button
+            onClick={() => scrollToSection('contact')}
+            className="bg-primary text-primary-foreground px-6 py-2 rounded-full hover:bg-primary/90 smooth-transition"
+          >
+            Let's Talk
+          </button>
         </div>
       </div>
-
-      {/* CTA Button in top right */}
-      <div className="fixed top-6 right-6 z-40">
-        <button
-          onClick={() => scrollToSection('contact')}
-          className="bg-gradient-to-r from-primary to-purple-accent text-primary-foreground px-6 py-3 rounded-full hover:scale-105 smooth-transition shadow-lg font-medium"
-        >
-          Let's Talk
-        </button>
-      </div>
-    </>
+    </nav>
   );
 };
 
