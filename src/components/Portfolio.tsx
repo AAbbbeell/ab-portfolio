@@ -12,7 +12,6 @@ const Portfolio = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [projectsToShow, setProjectsToShow] = useState(6);
 
   const filteredProjects = portfolioItems.filter((item) => {
     const matchesCategory = selectedCategory === "All" || item.category === selectedCategory;
@@ -22,21 +21,14 @@ const Portfolio = () => {
     return matchesCategory && matchesSearch;
   });
 
-  const displayedProjects = filteredProjects.slice(0, projectsToShow);
-  const hasMoreProjects = filteredProjects.length > projectsToShow;
-
-  const handleLoadMore = () => {
-    setProjectsToShow(prev => prev + 6);
-  };
+  const displayedProjects = filteredProjects;
 
   const handleFilterChange = (category: string) => {
     setSelectedCategory(category);
-    setProjectsToShow(6); // Reset to initial count when filtering
   };
 
   const handleSearchChange = (value: string) => {
     setSearchTerm(value);
-    setProjectsToShow(6); // Reset to initial count when searching
   };
 
   const handleViewDetails = (project: PortfolioItem) => {
@@ -103,6 +95,7 @@ const Portfolio = () => {
           </div>
         </motion.div>
 
+
         {/* Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence mode="wait">
@@ -116,27 +109,6 @@ const Portfolio = () => {
             ))}
           </AnimatePresence>
         </div>
-
-        {/* Load More Button */}
-        {hasMoreProjects && (
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mt-12"
-          >
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={handleLoadMore}
-              className="px-8 py-3 text-lg hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-            >
-              Show More Projects
-              <span className="ml-2 text-sm text-muted-foreground">
-                ({filteredProjects.length - projectsToShow} remaining)
-              </span>
-            </Button>
-          </motion.div>
-        )}
 
         {/* No Results Message */}
         {filteredProjects.length === 0 && (
@@ -153,7 +125,6 @@ const Portfolio = () => {
               onClick={() => {
                 setSearchTerm("");
                 setSelectedCategory("All");
-                setProjectsToShow(6);
               }}
               className="mt-4"
             >
