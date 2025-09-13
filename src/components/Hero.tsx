@@ -1,5 +1,6 @@
 import bgHeroo from "@/assets/bg-heroo.jpeg";
 import { HeroButton } from "@/components/ui/hero-buttons";
+import Typing from "@/components/ui/Typing";
 
 const Hero = () => {
   return (
@@ -29,10 +30,14 @@ const Hero = () => {
       
       <div className="container mx-auto px-6 text-center text-foreground relative z-20">
         <div className="slide-up">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            Creative
-            <span className="block text-foreground/90">Designer</span>
-          </h1>
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+              <Typing
+                words={["Creative Designer"]}
+                speed={120}
+                pause={1200}
+                className="inline-block whitespace-pre-line"
+              />
+            </h1>
         </div>
         
         <div className="slide-up delay-200">
