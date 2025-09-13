@@ -12,6 +12,7 @@ const Portfolio = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [projectsToShow, setProjectsToShow] = useState(6);
 
   const filteredProjects = portfolioItems.filter((item) => {
     const matchesCategory = selectedCategory === "All" || item.category === selectedCategory;
@@ -20,6 +21,23 @@ const Portfolio = () => {
                          item.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
     return matchesCategory && matchesSearch;
   });
+
+  const displayedProjects = filteredProjects.slice(0, projectsToShow);
+  const hasMoreProjects = filteredProjects.length > projectsToShow;
+
+  const handleLoadMore = () => {
+    setProjectsToShow(prev => prev + 6);
+  };
+
+  const handleFilterChange = (category: string) => {
+    setSelectedCategory(category);
+    setProjectsToShow(6); // Reset to initial count when filtering
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchTerm(value);
+    setProjectsToShow(6); // Reset to initial count when searching
+  };
 
   const handleViewDetails = (project: PortfolioItem) => {
     setSelectedProject(project);
@@ -62,7 +80,7 @@ const Portfolio = () => {
                 type="text"
                 placeholder="Search projects, tags, or descriptions..."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => handleSearchChange(e.target.value)}
                 className="pl-10"
               />
             </div>
@@ -74,7 +92,7 @@ const Portfolio = () => {
                   key={category}
                   variant={selectedCategory === category ? "default" : "outline"}
                   size="sm"
-                  onClick={() => setSelectedCategory(category)}
+                  onClick={() => handleFilterChange(category)}
                   className="transition-all duration-200"
                 >
                   <Filter className="w-4 h-4 mr-2" />
@@ -88,7 +106,7 @@ const Portfolio = () => {
         {/* Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence mode="wait">
-            {filteredProjects.map((project, index) => (
+            {displayedProjects.map((project, index) => (
               <ProjectCard
                 key={project.id}
                 project={project}
@@ -98,6 +116,27 @@ const Portfolio = () => {
             ))}
           </AnimatePresence>
         </div>
+
+        {/* Load More Button */}
+        {hasMoreProjects && (
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center mt-12"
+          >
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={handleLoadMore}
+              className="px-8 py-3 text-lg hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+            >
+              Show More Projects
+              <span className="ml-2 text-sm text-muted-foreground">
+                ({filteredProjects.length - projectsToShow} remaining)
+              </span>
+            </Button>
+          </motion.div>
+        )}
 
         {/* No Results Message */}
         {filteredProjects.length === 0 && (
@@ -114,6 +153,7 @@ const Portfolio = () => {
               onClick={() => {
                 setSearchTerm("");
                 setSelectedCategory("All");
+                setProjectsToShow(6);
               }}
               className="mt-4"
             >
