@@ -1,9 +1,5 @@
-import portfolio1 from "@/assets/portfolio-1.jpg";
-import portfolio2 from "@/assets/portfolio-2.jpg";
-import portfolio3 from "@/assets/portfolio-3.jpg";
-import portfolio4 from "@/assets/portfolio-4.jpg";
-import portfolio5 from "@/assets/portfolio-5.jpg";
-import portfolio6 from "@/assets/portfolio-6.jpg";
+
+import { getImage } from "./portfolioImages";
 
 export interface PortfolioItem {
   id: number;
@@ -36,8 +32,8 @@ export const portfolioItems: PortfolioItem[] = [
     title: "Abstract Design System",
     category: "Branding",
     tags: ["Design System", "Visual Identity", "Typography"],
-    image: portfolio1,
-    images: [portfolio1, portfolio2, portfolio3],
+    image: getImage('portfolio-1.jpg'),
+    images: [getImage('portfolio-1.jpg'), getImage('portfolio-2.jpg'), getImage('portfolio-3.jpg')],
     description: "Modern geometric design system with purple gradients",
     fullDescription: "A comprehensive design system that establishes visual consistency across all brand touchpoints. This project involved creating a cohesive visual language that balances modern aesthetics with functional usability.",
     client: "Tech Startup",
@@ -63,8 +59,8 @@ export const portfolioItems: PortfolioItem[] = [
     title: "Brand Identity Suite",
     category: "Branding",
     tags: ["Logo Design", "Brand Strategy", "Visual Identity"],
-    image: portfolio2,
-    images: [portfolio2, portfolio1, portfolio4],
+    image: getImage('portfolio-2.jpg'),
+    images: [getImage('portfolio-2.jpg'), getImage('portfolio-1.jpg'), getImage('portfolio-4.jpg')],
     description: "Complete brand identity with logo and visual elements",
     fullDescription: "A complete brand identity overhaul for a growing business, including logo design, color palette, typography, and brand guidelines that reflect the company's values and vision.",
     client: "Local Business",
@@ -84,8 +80,8 @@ export const portfolioItems: PortfolioItem[] = [
     title: "Mobile App Interface",
     category: "UI/UX Design",
     tags: ["Mobile Design", "User Experience", "Prototyping"],
-    image: portfolio3,
-    images: [portfolio3, portfolio5, portfolio6],
+    image: getImage('portfolio-3.jpg'),
+    images: [getImage('portfolio-3.jpg'), getImage('portfolio-5.jpg'), getImage('portfolio-6.jpg')],
     description: "Clean mobile interface with intuitive user experience",
     fullDescription: "A user-centered mobile app design focusing on seamless navigation and engaging user interactions. The project involved extensive user research and iterative design improvements.",
     client: "Mobile App Startup",
@@ -112,8 +108,8 @@ export const portfolioItems: PortfolioItem[] = [
     title: "Product Packaging",
     category: "Print Design",
     tags: ["Packaging", "Product Design", "Brand Extension"],
-    image: portfolio4,
-    images: [portfolio4, portfolio2, portfolio1],
+    image: getImage('portfolio-4.jpg'),
+    images: [getImage('portfolio-4.jpg'), getImage('portfolio-2.jpg'), getImage('portfolio-1.jpg')],
     description: "Elegant packaging design with premium feel",
     fullDescription: "Luxury product packaging that communicates quality and attention to detail. The design needed to work across multiple product lines while maintaining brand consistency.",
     client: "Premium Goods Co.",
@@ -133,8 +129,8 @@ export const portfolioItems: PortfolioItem[] = [
     title: "Digital Illustrations",
     category: "Illustration",
     tags: ["Digital Art", "Custom Illustrations", "Creative Direction"],
-    image: portfolio5,
-    images: [portfolio5, portfolio3, portfolio6],
+    image: getImage('portfolio-5.jpg'),
+    images: [getImage('portfolio-5.jpg'), getImage('portfolio-3.jpg'), getImage('portfolio-6.jpg')],
     description: "Creative digital artwork and illustrations",
     fullDescription: "A series of custom digital illustrations for various marketing campaigns and brand communications. Each piece tells a unique story while maintaining visual consistency.",
     client: "Marketing Agency",
@@ -154,8 +150,8 @@ export const portfolioItems: PortfolioItem[] = [
     title: "Website Design",
     category: "Web Design",
     tags: ["Web Design", "Responsive Design", "User Experience"],
-    image: portfolio6,
-    images: [portfolio6, portfolio1, portfolio3],
+    image: getImage('portfolio-6.jpg'),
+    images: [getImage('portfolio-6.jpg'), getImage('portfolio-1.jpg'), getImage('portfolio-3.jpg')],
     description: "Modern website with clean layout and smooth interactions",
     fullDescription: "A responsive website design that prioritizes user experience and conversion optimization. The project included comprehensive UX research and A/B testing.",
     client: "E-commerce Business",
@@ -178,11 +174,11 @@ export const portfolioItems: PortfolioItem[] = [
   },
   {
     id: 6,
-    title: "Website Design",
-    category: "Web Design",
+    title: "SU Flyer",
+    category: "Flyer Design",
     tags: ["Web Design", "Responsive Design", "User Experience"],
-    image: portfolio6,
-    images: [portfolio6, portfolio1, portfolio3],
+    image: getImage('portfolio-6.jpg'),
+    images: [getImage('portfolio-6.jpg'), getImage('portfolio-1.jpg'), getImage('portfolio-3.jpg')],
     description: "Modern website with clean layout and smooth interactions",
     fullDescription: "A responsive website design that prioritizes user experience and conversion optimization. The project included comprehensive UX research and A/B testing.",
     client: "E-commerce Business",
@@ -211,5 +207,6 @@ export const categories = [
   "UI/UX Design", 
   "Print Design",
   "Illustration",
-  "Web Design"
+  "Web Design",
+  "Flyer Design"
 ];

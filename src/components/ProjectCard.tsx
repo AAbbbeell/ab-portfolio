@@ -74,7 +74,7 @@ const ProjectCard = ({ project, index, onViewDetails }: ProjectCardProps) => {
           {project.title}
         </h3>
         
-        <p className="text-muted-foreground text-sm mb-4 break-words">
+        <p className="text-white text-sm mb-4 break-words">
           {project.description}
         </p>
         

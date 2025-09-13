@@ -28,10 +28,10 @@ const Contact = () => {
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
               Let's Work Together
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-foreground/90 max-w-2xl mx-auto">
               Ready to bring your vision to life? Let's discuss your project and create something amazing together.
             </p>
           </div>
@@ -44,7 +44,7 @@ const Contact = () => {
                 <div className="flex items-center space-x-4">
                   <div>
                     <p className="font-semibold">Email</p>
-                    <p className="text-muted-foreground">emekuabel@gmail</p>
+                    <p className="text-foreground/90">emekuabel@gmail</p>
                   </div>
                 </div>
                 
@@ -52,7 +52,7 @@ const Contact = () => {
                   
                   <div>
                     <p className="font-semibold">Phone</p>
-                    <p className="text-muted-foreground">+234 814 387 1768</p>
+                    <p className="text-foreground/90">+234 814 387 1768</p>
                   </div>
                 </div>
                 
@@ -60,7 +60,7 @@ const Contact = () => {
                   
                   <div>
                     <p className="font-semibold">Location</p>
-                    <p className="text-muted-foreground">Ondo State, Nigeria</p>
+                    <p className="text-foreground/90">Ondo State, Nigeria</p>
                   </div>
                 </div>
               </div>
