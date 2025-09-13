@@ -46,7 +46,7 @@ const About = () => {
             <p className="text-lg mb-8 leading-relaxed">
               When I'm not designing, you can find me exploring new creative techniques, 
               traveling for inspiration, or collaborating with other creative professionals 
-              to push the boundaries of what's possible in design.
+              to push the boundaries of what's possible in design.git
             </p>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {skills.map((skill, index) => (

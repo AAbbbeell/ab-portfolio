@@ -129,7 +129,7 @@ All colors MUST be HSL.
   /* Portfolio animations and effects */
   .portfolio-card {
     @apply transition-all duration-500 hover:scale-105 hover:shadow-2xl;
-    background: var(--gradient-subtle);
+    background: var(--foreground);
     box-shadow: var(--shadow-purple);
   }
   

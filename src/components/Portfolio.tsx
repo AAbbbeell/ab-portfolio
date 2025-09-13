@@ -67,7 +67,7 @@ const Portfolio = () => {
           {portfolioItems.map((item, index) => (
             <div
               key={item.id}
-              className={`portfolio-card rounded-2xl overflow-hidden slide-up delay-${index * 100 + 100}`}
+              className={`portfolio-card rounded-2xl overflow-hidden slide-up delay-${index * 100 + 100} bg-black border border-white`}
             >
               <div className="relative group">
                 <img
@@ -75,7 +75,7 @@ const Portfolio = () => {
                   alt={item.title}
                   className="w-full h-64 object-cover smooth-transition group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 smooth-transition">
+                <div className="absolute inset-0 via-transparent to-transparent opacity-0 group-hover:opacity-100 smooth-transition">
                   <div className="absolute bottom-4 left-4 right-4 text-foreground">
                     <span className="text-sm bg-foreground/20 backdrop-blur-sm px-3 py-1 rounded-full">
                       {item.category}
@@ -86,7 +86,7 @@ const Portfolio = () => {
               
               <div className="p-6">
                 <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                <p className="text-muted-foreground mb-4">{item.description}</p>
+                <p className="text-white/90 mb-4">{item.description}</p>
                 <button className="text-primary font-semibold hover:text-primary/80 smooth-transition">
                   View Project →
                 </button>
