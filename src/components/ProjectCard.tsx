@@ -16,7 +16,7 @@ const ProjectCard = ({ project, index, onViewDetails }: ProjectCardProps) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.1 }}
-      className="group bg-card border rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300"
+      className="group bg-black border rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 min-h-[420px] flex flex-col"
     >
       <div className="relative aspect-video overflow-hidden">
         <img
@@ -56,7 +56,7 @@ const ProjectCard = ({ project, index, onViewDetails }: ProjectCardProps) => {
         </div>
       </div>
       
-      <div className="p-6">
+  <div className="p-6 flex flex-col flex-1">
         <div className="flex flex-wrap gap-1 mb-3">
           {project.tags.slice(0, 3).map((tag) => (
             <Badge key={tag} variant="outline" className="text-xs">
@@ -74,11 +74,11 @@ const ProjectCard = ({ project, index, onViewDetails }: ProjectCardProps) => {
           {project.title}
         </h3>
         
-        <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+        <p className="text-muted-foreground text-sm mb-4 break-words">
           {project.description}
         </p>
         
-        <div className="flex items-center justify-between text-sm text-muted-foreground">
+        <div className="flex items-center justify-between text-sm text-muted-foreground mt-auto">
           <span>{project.client}</span>
           <span>{project.year}</span>
         </div>

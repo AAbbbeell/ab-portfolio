@@ -106,7 +106,7 @@ const Contact = () => {
                 
                 <Button 
                   type="submit"
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-3 rounded-full smooth-transition"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-3 rounded-xl smooth-transition"
                 >
                   Send Message
                 </Button>
