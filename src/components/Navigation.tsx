@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,20 +30,60 @@ const Navigation = () => {
     >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className="text-foreground font-semibold px-8 py-3 rounded-md">
+          <Link 
+            to="/"
+            className="text-foreground font-semibold px-8 py-3 rounded-md hover:text-primary smooth-transition"
+          >
             Abconnect
-          </div>
+          </Link>
           
           <div className="hidden md:flex items-center space-x-8">
-            {['Home', 'About', 'Work', 'Contact'].map((item) => (
-              <button
-                key={item}
-                onClick={() => scrollToSection(item.toLowerCase())}
-                className="text-foreground hover:text-primary smooth-transition font-medium"
-              >
-                {item}
-              </button>
-            ))}
+            {isHomePage ? (
+              // Navigation for home page (scroll to sections)
+              <>
+                {['Home', 'About', 'Work', 'Contact'].map((item) => (
+                  <button
+                    key={item}
+                    onClick={() => scrollToSection(item.toLowerCase())}
+                    className="text-foreground hover:text-primary smooth-transition font-medium"
+                  >
+                    {item}
+                  </button>
+                ))}
+                <Link
+                  to="/projects"
+                  className="text-foreground hover:text-primary smooth-transition font-medium"
+                >
+                  All Projects
+                </Link>
+              </>
+            ) : (
+              // Navigation for other pages (router links)
+              <>
+                <Link
+                  to="/"
+                  className="text-foreground hover:text-primary smooth-transition font-medium"
+                >
+                  Home
+                </Link>
+                <Link
+                  to="/projects"
+                  className={`smooth-transition font-medium ${
+                    location.pathname === '/projects' 
+                      ? 'text-primary' 
+                      : 'text-foreground hover:text-primary'
+                  }`}
+                >
+                  Projects
+                </Link>
+                <button
+                  onClick={() => scrollToSection('contact')}
+                  className="text-foreground hover:text-primary smooth-transition font-medium"
+                >
+                  Contact
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import Navigation from "../components/Navigation";
 import Hero from "../components/Hero";
-import Portfolio from "../components/Portfolio";
+import PortfolioPreview from "../components/PortfolioPreview";
 import About from "../components/About";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
@@ -10,7 +10,7 @@ const Index = () => {
     <main className="min-h-screen flex flex-col">
       <Navigation />
       <Hero />
-      <Portfolio />
+      <PortfolioPreview />
       <About />
       <Contact />
       <Footer />

@@ -1,0 +1,83 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { portfolioItems } from "@/data/portfolioData";
+import ProjectCard from "./ProjectCard";
+import { useState } from "react";
+import ProjectDetailModal from "./ProjectDetailModal";
+import { PortfolioItem } from "@/data/portfolioData";
+import { motion } from "framer-motion";
+
+const PortfolioPreview = () => {
+  const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Show only the first 3 projects as preview
+  const previewProjects = portfolioItems.slice(0, 3);
+
+  const handleViewDetails = (project: PortfolioItem) => {
+    setSelectedProject(project);
+    setIsModalOpen(true);
+  };
+
+  return (
+    <section id="work" className="py-20 bg-background">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-5xl font-bold mb-4 text-foreground"
+          >
+            Featured Work
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-xl text-foreground/90 max-w-2xl mx-auto"
+          >
+            A showcase of my recent projects and creative solutions
+          </motion.p>
+        </div>
+
+        {/* Preview Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+          {previewProjects.map((project, index) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              onViewDetails={handleViewDetails}
+            />
+          ))}
+        </div>
+
+        {/* View All Projects Button */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="text-center"
+        >
+          <Button size="lg" asChild className="px-8 py-3 text-lg">
+            <Link to="/projects">
+              View All Projects
+              <span className="ml-2 text-sm opacity-80">
+                ({portfolioItems.length} total)
+              </span>
+            </Link>
+          </Button>
+        </motion.div>
+
+        {/* Project Detail Modal */}
+        <ProjectDetailModal
+          project={selectedProject}
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+        />
+      </div>
+    </section>
+  );
+};
+
+export default PortfolioPreview;
