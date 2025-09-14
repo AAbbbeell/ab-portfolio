@@ -210,5 +210,3 @@ export const categories = [
   "Web Design",
   "Flyer Design"
 ];
-
-fbbhn
