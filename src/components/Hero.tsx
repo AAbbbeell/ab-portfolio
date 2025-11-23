@@ -45,7 +45,7 @@ const Hero = () => {
             Crafting beautiful digital experiences through innovative design and creative storytelling.
           </p>
         </div>
-        q
+        qs
         <div className="slide-up delay-300">
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <HeroButton
