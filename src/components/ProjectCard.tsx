@@ -16,7 +16,7 @@ const ProjectCard = ({ project, index, onViewDetails }: ProjectCardProps) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.1 }}
-      className="group bg-black border rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 min-h-[420px] flex flex-col"
+      className="group bg-card border rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 min-h-[420px] flex flex-col"
     >
       <div className="relative aspect-video overflow-hidden">
         <img
@@ -75,7 +75,7 @@ const ProjectCard = ({ project, index, onViewDetails }: ProjectCardProps) => {
           {project.title}
         </h3>
         
-        <p className="text-white text-sm mb-4 break-words">
+        <p className="text-card-foreground text-sm mb-4 break-words">
           {project.description}
         </p>
         
