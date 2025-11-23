@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { ThemeToggle } from './ThemeToggle';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -84,6 +85,7 @@ const Navigation = () => {
                 </button>
               </>
             )}
+            <ThemeToggle />
           </div>
         </div>
       </div>
