@@ -36,6 +36,7 @@ const ProjectCard = ({ project, index, onViewDetails }: ProjectCardProps) => {
                 variant="secondary"
                 className="bg-white/20 backdrop-blur-sm text-white border-white/30 hover:bg-white/30"
                 onClick={() => onViewDetails(project)}
+                aria-label="View project details"
               >
                 <Eye className="w-4 h-4" />
               </Button>
@@ -46,7 +47,7 @@ const ProjectCard = ({ project, index, onViewDetails }: ProjectCardProps) => {
                   className="bg-white/20 backdrop-blur-sm text-white border-white/30 hover:bg-white/30"
                   asChild
                 >
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit live project">
                     <ExternalLink className="w-4 h-4" />
                   </a>
                 </Button>
