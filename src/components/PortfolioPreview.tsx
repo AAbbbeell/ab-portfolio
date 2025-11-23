@@ -62,7 +62,7 @@ const PortfolioPreview = () => {
           <Button size="lg" asChild className="px-8 py-3 text-lg">
             <Link to="/projects">
               View All Projects
-              <span className="ml-2 text-sm opacity-80">
+              <span className="ml-2 text-sm opacity-90">
                 ({portfolioItems.length} total)
               </span>
             </Link>
