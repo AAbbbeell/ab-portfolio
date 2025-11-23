@@ -34,16 +34,16 @@ const About = () => {
         {/* About Content */}
         <div className="flex-1 order-2 md:order-1">
           <div className="slide-up">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
               About Me
             </h2>
-            <p className="text-lg mb-6 leading-relaxed">
+            <p className="text-lg mb-6 leading-relaxed text-white">
               I'm a passionate graphic designer with over 5 years of experience creating 
               compelling visual stories that connect brands with their audiences. My approach 
               combines strategic thinking with creative excellence to deliver designs that 
               not only look beautiful but also drive results.
             </p>
-            <p className="text-lg mb-8 leading-relaxed">
+            <p className="text-lg mb-8 leading-relaxed text-white">
               When I'm not designing, you can find me exploring new creative techniques, 
               traveling for inspiration, or collaborating with other creative professionals 
               to push the boundaries of what's possible in design.git

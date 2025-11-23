@@ -28,11 +28,11 @@ const Hero = () => {
       <div className="absolute top-20 left-10 w-20 h-20 bg-foreground/10 rounded-full blur-xl float-animation z-20"></div>
       <div className="absolute bottom-32 right-16 w-32 h-32 bg-foreground/10 rounded-full blur-xl float-animation delay-300 z-20"></div>
       
-      <div className="container mx-auto px-6 text-center text-foreground relative z-20">
+      <div className="container mx-auto px-6 text-center text-white relative z-20">
         <div className="slide-up">
             <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
               <Typing
-                words={["Creative Designer"]}
+                words={["AB The Creative Designer"]}
                 speed={120}
                 pause={1200}
                 className="inline-block whitespace-pre-line"
@@ -41,8 +41,8 @@ const Hero = () => {
         </div>
         
         <div className="slide-up delay-200">
-          <p className="text-xl md:text-2xl mb-8 text-foreground/90 max-w-3xl mx-auto leading-relaxed">
-            Crafting beautiful digital experiences through innovative design and creative storytelling
+          <p className="text-xl md:text-2xl mb-8 text-white max-w-3xl mx-auto leading-relaxed">
+            Crafting beautiful digital experiences through innovative design and creative storytelling.
           </p>
         </div>
         
