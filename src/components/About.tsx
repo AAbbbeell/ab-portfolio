@@ -43,7 +43,7 @@ const About = () => {
               combines strategic thinking with creative excellence to deliver designs that 
               not only look beautiful but also drive results.
             </p>
-            <p className="text-lg mb-8 leading-relaxed text-white">
+            <p className="text-lg mb-8 leading-relaxed text-white">I
               When I'm not designing, you can find me exploring new creative techniques, 
               traveling for inspiration, or collaborating with other creative professionals 
               to push the boundaries of what's possible in design.git
