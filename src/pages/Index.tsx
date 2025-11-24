@@ -4,6 +4,8 @@ import PortfolioPreview from "../components/PortfolioPreview";
 import About from "../components/About";
 import Skills from "../components/Skills";
 import Qualifications from "../components/Qualifications";
+import ProjectCTA from "../components/ProjectCTA";
+import Testimonials from "../components/Testimonials";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 
@@ -16,6 +18,8 @@ const Index = () => {
       <About />
       <Skills />
       <Qualifications />
+      <ProjectCTA />
+      <Testimonials />
       <Contact />
       <Footer />
     </main>
