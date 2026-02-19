@@ -5,8 +5,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const Skills = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
+  const { ref: accordionRef, isVisible: accordionVisible } = useScrollReveal({ threshold: 0.1 });
+
   const skillCategories = [
     {
       icon: Code,
@@ -46,14 +50,14 @@ const Skills = () => {
   return (
     <section id="skills" className="py-20 bg-background">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
+        <div ref={headerRef} className={`text-center mb-16 scroll-fade-in ${headerVisible ? 'is-visible' : ''}`}>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
             Skills
           </h2>
           <p className="text-muted-foreground">My technical level</p>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-4">
+        <div ref={accordionRef} className={`max-w-3xl mx-auto space-y-4 scroll-reveal ${accordionVisible ? 'is-visible' : ''}`}>
           <Accordion type="single" collapsible className="w-full">
             {skillCategories.map((category, index) => (
               <AccordionItem

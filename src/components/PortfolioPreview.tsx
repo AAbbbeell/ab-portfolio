@@ -6,8 +6,12 @@ import { useState } from "react";
 import ProjectDetailModal from "./ProjectDetailModal";
 import { PortfolioItem } from "@/data/portfolioData";
 import { motion } from "framer-motion";
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const PortfolioPreview = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
+  const { ref: gridRef, isVisible: gridVisible } = useScrollReveal({ threshold: 0.1 });
+
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -22,7 +26,7 @@ const PortfolioPreview = () => {
   return (
     <section id="work" className="py-20 bg-background">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
+        <div ref={headerRef} className={`text-center mb-16 scroll-fade-in ${headerVisible ? 'is-visible' : ''}`}>
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -41,7 +45,7 @@ const PortfolioPreview = () => {
         </div>
 
         {/* Preview Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <div ref={gridRef} className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12 scroll-reveal ${gridVisible ? 'is-visible' : ''}`}>
           {previewProjects.map((project, index) => (
             <ProjectCard
               key={project.id}

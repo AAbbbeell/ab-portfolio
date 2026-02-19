@@ -1,7 +1,11 @@
 import { GraduationCap, Briefcase } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const Qualifications = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
+  const { ref: tabsRef, isVisible: tabsVisible } = useScrollReveal({ threshold: 0.1 });
+
   const education = [
     {
       title: "BSc Software Engineering",
@@ -36,14 +40,15 @@ const Qualifications = () => {
   return (
     <section id="qualifications" className="py-20 bg-muted/30">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
+        <div ref={headerRef} className={`text-center mb-16 scroll-fade-in ${headerVisible ? 'is-visible' : ''}`}>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
             Qualification
           </h2>
           <p className="text-muted-foreground">My personal journey</p>
         </div>
 
-        <Tabs defaultValue="education" className="max-w-4xl mx-auto">
+        <div ref={tabsRef} className={`scroll-reveal ${tabsVisible ? 'is-visible' : ''}`}>
+          <Tabs defaultValue="education" className="max-w-4xl mx-auto">
           <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-12">
             <TabsTrigger value="education" className="flex items-center gap-2">
               <GraduationCap className="h-4 w-4" />
@@ -142,7 +147,8 @@ const Qualifications = () => {
               </div>
             </div>
           </TabsContent>
-        </Tabs>
+          </Tabs>
+        </div>
       </div>
     </section>
   );

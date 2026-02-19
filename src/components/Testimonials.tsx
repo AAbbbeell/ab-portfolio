@@ -1,7 +1,11 @@
 import { Star } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const Testimonials = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
+  const { ref: gridRef, isVisible: gridVisible } = useScrollReveal({ threshold: 0.1 });
+
   const testimonials = [
     {
       name: "Dr Aster Teshome",
@@ -43,14 +47,14 @@ const Testimonials = () => {
   return (
     <section className="py-20 bg-muted/30">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
+        <div ref={headerRef} className={`text-center mb-16 scroll-fade-in ${headerVisible ? 'is-visible' : ''}`}>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
             Testimonial
           </h2>
           <p className="text-muted-foreground">My clients saying</p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+        <div ref={gridRef} className={`grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto scroll-reveal ${gridVisible ? 'is-visible' : ''}`}>
           {testimonials.map((testimonial, index) => (
             <Card
               key={index}

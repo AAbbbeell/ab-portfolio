@@ -1,27 +1,39 @@
 import Navigation from "../components/Navigation";
 import Hero from "../components/Hero";
-import PortfolioPreview from "../components/PortfolioPreview";
+import Statistics from "../components/Statistics";
 import About from "../components/About";
+import Services from "../components/Services";
 import Skills from "../components/Skills";
+import PortfolioPreview from "../components/PortfolioPreview";
+import Process from "../components/Process";
 import Qualifications from "../components/Qualifications";
-import ProjectCTA from "../components/ProjectCTA";
 import Testimonials from "../components/Testimonials";
+import CTABanner from "../components/CTABanner";
+import FAQ from "../components/FAQ";
+import ProjectCTA from "../components/ProjectCTA";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import ScrollToTop from "../components/ScrollToTop";
 
 const Index = () => {
   return (
     <main className="min-h-screen flex flex-col">
       <Navigation />
       <Hero />
-      <PortfolioPreview />
+      <Statistics />
       <About />
+      <Services />
       <Skills />
+      <PortfolioPreview />
+      <Process />
       <Qualifications />
-      <ProjectCTA />
       <Testimonials />
+      <CTABanner />
+      <FAQ />
+      <ProjectCTA />
       <Contact />
       <Footer />
+      <ScrollToTop />
     </main>
   );
 };

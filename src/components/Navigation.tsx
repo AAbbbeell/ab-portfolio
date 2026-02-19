@@ -33,12 +33,12 @@ const Navigation = () => {
         <div className="flex items-center justify-between">
           <Link 
             to="/"
-            className="text-foreground font-semibold px-8 py-3 rounded-md hover:text-primary smooth-transition"
+            className="text-foreground font-bold text-xl hover:text-primary smooth-transition"
           >
             Abconnect
           </Link>
           
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center gap-3">
             {isHomePage ? (
               // Navigation for home page (scroll to sections)
               <>
@@ -46,14 +46,14 @@ const Navigation = () => {
                   <button
                     key={item}
                     onClick={() => scrollToSection(item.toLowerCase())}
-                    className="text-foreground hover:text-primary smooth-transition font-medium"
+                    className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-xl px-4 py-2 hover:bg-foreground/10 hover:border-foreground/20 transition-all duration-300 font-medium text-foreground"
                   >
                     {item}
                   </button>
                 ))}
                 <Link
                   to="/projects"
-                  className="text-foreground hover:text-primary smooth-transition font-medium"
+                  className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-xl px-4 py-2 hover:bg-foreground/10 hover:border-foreground/20 transition-all duration-300 font-medium text-foreground"
                 >
                   All Projects
                 </Link>
@@ -63,29 +63,31 @@ const Navigation = () => {
               <>
                 <Link
                   to="/"
-                  className="text-foreground hover:text-primary smooth-transition font-medium"
+                  className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-xl px-4 py-2 hover:bg-foreground/10 hover:border-foreground/20 transition-all duration-300 font-medium text-foreground"
                 >
                   Home
                 </Link>
                 <Link
                   to="/projects"
-                  className={`smooth-transition font-medium ${
+                  className={`backdrop-blur-sm border rounded-xl px-4 py-2 transition-all duration-300 font-medium ${
                     location.pathname === '/projects' 
-                      ? 'text-primary' 
-                      : 'text-foreground hover:text-primary'
+                      ? 'bg-primary/20 border-primary/30 text-primary' 
+                      : 'bg-foreground/5 border-foreground/10 hover:bg-foreground/10 hover:border-foreground/20 text-foreground'
                   }`}
                 >
                   Projects
                 </Link>
                 <button
                   onClick={() => scrollToSection('contact')}
-                  className="text-foreground hover:text-primary smooth-transition font-medium"
+                  className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-xl px-4 py-2 hover:bg-foreground/10 hover:border-foreground/20 transition-all duration-300 font-medium text-foreground"
                 >
                   Contact
                 </button>
               </>
             )}
-            <ThemeToggle />
+            <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-xl p-2 hover:bg-foreground/10 hover:border-foreground/20 transition-all duration-300">
+              <ThemeToggle />
+            </div>
           </div>
         </div>
       </div>

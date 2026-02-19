@@ -1,7 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const ProjectCTA = () => {
+  const { ref: ctaRef, isVisible: ctaVisible } = useScrollReveal({ threshold: 0.2 });
+
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -9,7 +12,7 @@ const ProjectCTA = () => {
   return (
     <section className="py-20 bg-background">
       <div className="container mx-auto px-6">
-        <div className="relative bg-gradient-to-r from-primary via-primary/90 to-primary/80 rounded-3xl overflow-hidden">
+        <div ref={ctaRef} className={`relative bg-gradient-to-r from-primary via-primary/90 to-primary/80 rounded-3xl overflow-hidden scroll-scale ${ctaVisible ? 'is-visible' : ''}`}>
           <div className="grid md:grid-cols-2 gap-8 items-center p-12 md:p-16">
             <div className="text-white space-y-6">
               <h2 className="text-3xl md:text-4xl font-bold">

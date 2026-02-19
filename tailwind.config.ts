@@ -92,7 +92,7 @@ export default {
         "accordion-up": "accordion-up 0.2s ease-out",
       },
       fontFamily: {
-        sans: ['Geist', 'ui-sans-serif', 'system-ui'],
+        sans: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui'],
       },
     },
   },
