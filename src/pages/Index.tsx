@@ -39,4 +39,3 @@ const Index = () => {
 };
 
 export default Index;
-14456
