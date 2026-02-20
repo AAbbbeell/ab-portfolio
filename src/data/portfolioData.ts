@@ -198,6 +198,33 @@ export const portfolioItems: PortfolioItem[] = [
       author: "Emma Rodriguez",
       position: "Marketing Director, ShopTech"
     }
+  },
+  {
+    id: 8,
+    title: "SU Flyer",
+    category: "Flyer Design",
+    tags: ["Web Design", "Responsive Design", "User Experience"],
+    image: getImage('portfolio-6.jpg'),
+    images: [getImage('portfolio-6.jpg'), getImage('portfolio-1.jpg'), getImage('portfolio-3.jpg')],
+    description: "Modern website with clean layout and smooth interactions",
+    fullDescription: "A responsive website design that prioritizes user experience and conversion optimization. The project included comprehensive UX research and A/B testing.",
+    client: "E-commerce Business",
+    year: "2024",
+    duration: "3 months",
+    tools: ["Figma", "Webflow", "Analytics Tools"],
+    liveUrl: "#",
+    challenge: "Redesign an outdated website to improve user engagement and increase conversion rates while maintaining SEO rankings.",
+    solution: "Created a modern, responsive design with optimized user flows and improved information architecture based on user behavior data.",
+    results: [
+      "150% increase in conversion rate",
+      "40% improvement in page load speed",
+      "60% increase in average session duration"
+    ],
+    testimonial: {
+      text: "Our new website has transformed our business. The design is beautiful and our customers find everything they need easily.",
+      author: "Emma Rodriguez",
+      position: "Marketing Director, ShopTech"
+    }
   }
 ];
 

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Search, Filter } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { portfolioItems, categories, PortfolioItem } from "@/data/portfolioData";
+import { usePortfolioItems } from "@/hooks/usePortfolio";
 import ProjectCard from "./ProjectCard";
 import ProjectDetailModal from "./ProjectDetailModal";
 
@@ -13,7 +14,11 @@ const Portfolio = () => {
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const filteredProjects = portfolioItems.filter((item) => {
+  // Fetch portfolio items from database (falls back to static data if database not configured)
+  const { data: dbPortfolioItems, isLoading, error } = usePortfolioItems();
+  const portfolioData = dbPortfolioItems || portfolioItems;
+
+  const filteredProjects = portfolioData.filter((item) => {
     const matchesCategory = selectedCategory === "All" || item.category === selectedCategory;
     const matchesSearch = item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          item.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -95,6 +100,20 @@ const Portfolio = () => {
           </div>
         </motion.div>
 
+
+        {/* Loading State */}
+        {isLoading && (
+          <div className="text-center py-12">
+            <p className="text-lg text-muted-foreground">Loading projects...</p>
+          </div>
+        )}
+
+        {/* Error State */}
+        {error && (
+          <div className="text-center py-6 mb-8 bg-destructive/10 rounded-lg border border-destructive/20">
+            <p className="text-destructive">Unable to load projects from database. Showing cached data.</p>
+          </div>
+        )}
 
         {/* Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

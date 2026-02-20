@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { portfolioItems } from "@/data/portfolioData";
+import { usePortfolioItems } from "@/hooks/usePortfolio";
 import ProjectCard from "./ProjectCard";
 import { useState } from "react";
 import ProjectDetailModal from "./ProjectDetailModal";
@@ -15,8 +16,12 @@ const PortfolioPreview = () => {
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  // Fetch portfolio items from database (falls back to static data if database not configured)
+  const { data: dbPortfolioItems, isLoading, error } = usePortfolioItems();
+  const portfolioData = dbPortfolioItems || portfolioItems;
+
   // Show only the first 3 projects as preview
-  const previewProjects = portfolioItems.slice(0, 3);
+  const previewProjects = portfolioData.slice(0, 3);
 
   const handleViewDetails = (project: PortfolioItem) => {
     setSelectedProject(project);
@@ -45,6 +50,16 @@ const PortfolioPreview = () => {
         </div>
 
         {/* Preview Grid */}
+        {isLoading ? (
+          <div className="text-center py-12">
+            <p className="text-lg text-muted-foreground">Loading projects...</p>
+          </div>
+        ) : error ? (
+          <div className="text-center py-12">
+            <p className="text-lg text-destructive">Error loading projects. Using cached data.</p>
+          </div>
+        ) : null}
+        
         <div ref={gridRef} className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12 scroll-reveal ${gridVisible ? 'is-visible' : ''}`}>
           {previewProjects.map((project, index) => (
             <ProjectCard
@@ -67,7 +82,7 @@ const PortfolioPreview = () => {
             <Link to="/projects">
               View All Projects
               <span className="ml-2 text-sm opacity-90">
-                ({portfolioItems.length} total)
+                ({portfolioData.length} total)
               </span>
             </Link>
           </Button>
