@@ -173,7 +173,7 @@ export const portfolioItems: PortfolioItem[] = [
     }
   },
   {
-    id: 6,
+    id: 7,
     title: "SU Flyer",
     category: "Flyer Design",
     tags: ["Web Design", "Responsive Design", "User Experience"],
