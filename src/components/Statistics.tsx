@@ -160,3 +160,4 @@ const StatCard = ({ stat, isVisible, delay }: StatCardProps) => {
 };
 
 export default Statistics;
+1
