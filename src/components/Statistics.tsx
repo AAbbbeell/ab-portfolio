@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
-import { Award, Users, Briefcase, Coffee } from 'lucide-react';
+import { Award, Users, Briefcase } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const Statistics = () => {
@@ -29,13 +29,6 @@ const Statistics = () => {
       suffix: '+',
       label: 'Years Experience',
       color: 'text-green-600'
-    },
-    {
-      icon: Coffee,
-      value: 500,
-      suffix: '+',
-      label: 'Cups of Coffee',
-      color: 'text-amber-600'
     }
   ];
 
@@ -79,7 +72,7 @@ const Statistics = () => {
           </p>
         </div>
 
-        <div ref={gridRef} className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 scroll-reveal ${gridVisible ? 'is-visible' : ''}`}>
+        <div ref={gridRef} className={`grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto scroll-reveal ${gridVisible ? 'is-visible' : ''}`}>
           {stats.map((stat, index) => (
             <StatCard
               key={index}
