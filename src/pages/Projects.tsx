@@ -1,9 +1,14 @@
 import { Helmet } from "react-helmet-async";
+import { useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import Portfolio from "@/components/Portfolio";
 import Footer from "@/components/Footer";
 
 const Projects = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <>
       <Helmet>

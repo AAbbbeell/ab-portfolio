@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Navigation from "../components/Navigation";
 import Hero from "../components/Hero";
 import Statistics from "../components/Statistics";
@@ -15,6 +16,10 @@ import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 
 const Index = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <main className="min-h-screen flex flex-col">
       <Navigation />
