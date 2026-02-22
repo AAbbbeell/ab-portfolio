@@ -8,14 +8,14 @@ const Qualifications = () => {
 
   const education = [
     {
-      title: "BSc Software Engineering",
-      institution: "Addis Ababa Science and Technology - University",
-      period: "2020 - 2024",
+      title: "BSc Computer Science",
+      institution: "University of Medical Students - University",
+      period: "2023 - Present",
     },
     {
       title: "High School",
-      institution: "Bishaw W/Yohannes - School Bonga",
-      period: "2016 - 2019",
+      institution: "St Joseph's College - School",
+      period: "2013 - 2019",
     },
   ];
 
@@ -29,6 +29,11 @@ const Qualifications = () => {
       title: "UI/UX Designer",
       company: "Digital Studio",
       period: "2020 - 2022",
+    },
+    {
+      title: "Junior Designer",
+      company: "Tech Startup",
+      period: "2019 - 2020",
     },
     {
       title: "Junior Designer",

@@ -18,12 +18,6 @@ const CTABanner = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div ref={contentRef} className={`max-w-4xl mx-auto text-center scroll-scale ${contentVisible ? 'is-visible' : ''}`}>
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full px-4 py-2 mb-6">
-            <Sparkles className="h-4 w-4 text-white" />
-            <span className="text-sm font-medium text-white">Limited Availability</span>
-          </div>
-
           {/* Heading */}
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
             Ready to Bring Your
@@ -67,22 +61,6 @@ const CTABanner = () => {
             >
               View Portfolio
             </button>
-          </div>
-
-          {/* Stats or trust indicators */}
-          <div className="mt-12 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-white mb-2">150+</div>
-              <div className="text-sm text-white/80">Projects</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-white mb-2">120+</div>
-              <div className="text-sm text-white/80">Clients</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-white mb-2">5.0</div>
-              <div className="text-sm text-white/80">Rating</div>
-            </div>
           </div>
         </div>
       </div>
