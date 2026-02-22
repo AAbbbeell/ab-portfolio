@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react';
-import { Upload, X, Loader2, Image as ImageIcon } from 'lucide-react';
+import { Upload, X, Loader2, Image as ImageIcon, Maximize2 } from 'lucide-react';
 import { uploadImage } from '@/lib/storage';
 import { cn } from '@/lib/utils';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 
 interface ImageUploadProps {
   value: string;
@@ -15,6 +16,13 @@ export const ImageUpload = ({ value, onChange, folder = 'projects', label, class
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [dimensions, setDimensions] = useState<{ width: number; height: number } | null>(null);
+  const [showFullSize, setShowFullSize] = useState(false);
+
+  const handleImageLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget;
+    setDimensions({ width: img.naturalWidth, height: img.naturalHeight });
+  };
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -76,6 +84,7 @@ export const ImageUpload = ({ value, onChange, folder = 'projects', label, class
   const handleRemove = () => {
     onChange('');
     setError(null);
+    setDimensions(null);
   };
 
   return (
@@ -95,21 +104,36 @@ export const ImageUpload = ({ value, onChange, folder = 'projects', label, class
       >
         {value ? (
           <div className="relative group">
-            <img
-              src={value}
-              alt="Preview"
-              className="w-full h-48 object-cover rounded-lg"
-            />
-            <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
-              <button
-                type="button"
-                onClick={handleRemove}
-                className="p-2 bg-destructive text-destructive-foreground rounded-full hover:bg-destructive/90 transition-colors"
-                disabled={isUploading}
-              >
-                <X className="h-5 w-5" />
-              </button>
+            <div 
+              className="relative h-48 bg-muted rounded-lg overflow-hidden cursor-pointer"
+              onClick={() => setShowFullSize(true)}
+            >
+              <img
+                src={value}
+                alt="Preview"
+                className="w-full h-full object-contain"
+                onLoad={handleImageLoad}
+              />
+              {dimensions && (
+                <div className="absolute top-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                  {dimensions.width} × {dimensions.height}
+                </div>
+              )}
+              <div className="absolute bottom-2 right-2 bg-black/70 text-white p-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                <Maximize2 className="h-4 w-4" />
+              </div>
             </div>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleRemove();
+              }}
+              className="absolute top-2 right-2 p-1.5 bg-destructive text-destructive-foreground rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-destructive/90"
+              disabled={isUploading}
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
         ) : (
           <label className="flex flex-col items-center justify-center h-48 cursor-pointer">
@@ -141,6 +165,75 @@ export const ImageUpload = ({ value, onChange, folder = 'projects', label, class
       {error && (
         <p className="text-sm text-destructive">{error}</p>
       )}
+
+      <Dialog open={showFullSize} onOpenChange={setShowFullSize}>
+        <DialogContent className="max-w-[90vw] max-h-[90vh] p-2">
+          <div className="relative flex items-center justify-center">
+            <img
+              src={value}
+              alt="Full size preview"
+              className="max-w-full max-h-[85vh] object-contain"
+            />
+            {dimensions && (
+              <div className="absolute top-4 left-4 bg-black/70 text-white text-sm px-3 py-1.5 rounded">
+                {dimensions.width} × {dimensions.height} px
+              </div>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};
+
+interface ImagePreviewItemProps {
+  url: string;
+  index: number;
+  onRemove: (index: number) => void;
+  onClick: (url: string, dimensions: { width: number; height: number } | null) => void;
+  disabled?: boolean;
+}
+
+const ImagePreviewItem = ({ url, index, onRemove, onClick, disabled }: ImagePreviewItemProps) => {
+  const [dimensions, setDimensions] = useState<{ width: number; height: number } | null>(null);
+
+  const handleImageLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget;
+    setDimensions({ width: img.naturalWidth, height: img.naturalHeight });
+  };
+
+  return (
+    <div className="relative group">
+      <div 
+        className="relative h-32 bg-muted rounded-lg overflow-hidden cursor-pointer"
+        onClick={() => onClick(url, dimensions)}
+      >
+        <img
+          src={url}
+          alt={`Image ${index + 1}`}
+          className="w-full h-full object-contain"
+          onLoad={handleImageLoad}
+        />
+        {dimensions && (
+          <div className="absolute bottom-1 left-1 bg-black/70 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+            {dimensions.width} × {dimensions.height}
+          </div>
+        )}
+        <div className="absolute top-1 right-1 bg-black/70 text-white p-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+          <Maximize2 className="h-3 w-3" />
+        </div>
+      </div>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onRemove(index);
+        }}
+        className="absolute -top-1 -right-1 p-1 bg-destructive text-destructive-foreground rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-destructive/90"
+        disabled={disabled}
+      >
+        <X className="h-3 w-3" />
+      </button>
     </div>
   );
 };
@@ -157,6 +250,7 @@ export const MultiImageUpload = ({ value, onChange, folder = 'projects', label, 
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [selectedImage, setSelectedImage] = useState<{ url: string; dimensions: { width: number; height: number } | null } | null>(null);
 
   const images = value ? value.split(',').map(url => url.trim()).filter(Boolean) : [];
 
@@ -236,21 +330,14 @@ export const MultiImageUpload = ({ value, onChange, folder = 'projects', label, 
       {images.length > 0 && (
         <div className="grid grid-cols-3 gap-2 mb-2">
           {images.map((url, index) => (
-            <div key={index} className="relative group">
-              <img
-                src={url}
-                alt={`Image ${index + 1}`}
-                className="w-full h-24 object-cover rounded-lg"
-              />
-              <button
-                type="button"
-                onClick={() => handleRemove(index)}
-                className="absolute top-1 right-1 p-1 bg-destructive text-destructive-foreground rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
-                disabled={isUploading}
-              >
-                <X className="h-3 w-3" />
-              </button>
-            </div>
+            <ImagePreviewItem
+              key={index}
+              url={url}
+              index={index}
+              onRemove={handleRemove}
+              onClick={(url, dimensions) => setSelectedImage({ url, dimensions })}
+              disabled={isUploading}
+            />
           ))}
         </div>
       )}
@@ -295,6 +382,25 @@ export const MultiImageUpload = ({ value, onChange, folder = 'projects', label, 
       {error && (
         <p className="text-sm text-destructive">{error}</p>
       )}
+
+      <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+        <DialogContent className="max-w-[90vw] max-h-[90vh] p-2">
+          {selectedImage && (
+            <div className="relative flex items-center justify-center">
+              <img
+                src={selectedImage.url}
+                alt="Full size preview"
+                className="max-w-full max-h-[85vh] object-contain"
+              />
+              {selectedImage.dimensions && (
+                <div className="absolute top-4 left-4 bg-black/70 text-white text-sm px-3 py-1.5 rounded">
+                  {selectedImage.dimensions.width} × {selectedImage.dimensions.height} px
+                </div>
+              )}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { ExternalLink, Calendar, Clock, User, Quote } from "lucide-react";
+import { ExternalLink, Calendar, Clock, User, Quote, Maximize2 } from "lucide-react";
 import { PortfolioItem } from "@/data/portfolioData";
 import { motion } from "framer-motion";
 
@@ -13,6 +14,19 @@ interface ProjectDetailModalProps {
 }
 
 const ProjectDetailModal = ({ project, isOpen, onClose }: ProjectDetailModalProps) => {
+  const [selectedImage, setSelectedImage] = useState<{ url: string; dimensions: { width: number; height: number } | null; index: number } | null>(null);
+  const [imageDimensions, setImageDimensions] = useState<Map<number, { width: number; height: number }>>(new Map());
+
+  const handleImageLoad = (e: React.SyntheticEvent<HTMLImageElement>, index: number) => {
+    const img = e.currentTarget;
+    const dims = { width: img.naturalWidth, height: img.naturalHeight };
+    setImageDimensions(prev => new Map(prev).set(index, dims));
+  };
+
+  const handleImageClick = (url: string, index: number) => {
+    setSelectedImage({ url, dimensions: imageDimensions.get(index) || null, index });
+  };
+
   if (!project) return null;
 
   return (
@@ -40,13 +54,23 @@ const ProjectDetailModal = ({ project, isOpen, onClose }: ProjectDetailModalProp
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.3 }}
-                      className="relative aspect-video overflow-hidden rounded-lg"
+                      className="relative aspect-video overflow-hidden rounded-lg group cursor-pointer bg-muted"
+                      onClick={() => handleImageClick(image, index)}
                     >
                       <img
                         src={image}
                         alt={`${project.title} - Image ${index + 1}`}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain"
+                        onLoad={(e) => handleImageLoad(e, index)}
                       />
+                      {imageDimensions.get(index) && (
+                        <div className="absolute top-3 left-3 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                          {imageDimensions.get(index)!.width} × {imageDimensions.get(index)!.height}
+                        </div>
+                      )}
+                      <div className="absolute bottom-3 right-3 bg-black/70 text-white p-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Maximize2 className="h-4 w-4" />
+                      </div>
                     </motion.div>
                   </CarouselItem>
                 ))}
@@ -164,6 +188,27 @@ const ProjectDetailModal = ({ project, isOpen, onClose }: ProjectDetailModalProp
           </div>
         </div>
       </DialogContent>
+
+      {/* Full-size image preview modal */}
+      <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+        <DialogContent className="max-w-[95vw] max-h-[95vh] p-2">
+          {selectedImage && (
+            <div className="relative flex items-center justify-center">
+              <img
+                src={selectedImage.url}
+                alt={`${project.title} - Full size`}
+                className="max-w-full max-h-[90vh] object-contain"
+              />
+              {selectedImage.dimensions && (
+                <div className="absolute top-4 left-4 bg-black/70 text-white text-sm px-3 py-1.5 rounded">
+                  {selectedImage.dimensions.width} × {selectedImage.dimensions.height} px
+                  <span className="ml-2 text-xs opacity-70">Image {selectedImage.index + 1} of {project.images.length}</span>
+                </div>
+              )}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </Dialog>
   );
 };
