@@ -153,4 +153,3 @@ const About = () => {
 };
 
 export default About;
-12223
