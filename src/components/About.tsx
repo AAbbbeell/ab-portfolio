@@ -69,7 +69,7 @@ const About = () => {
           <div className="flex-1 order-2 lg:order-1">
             <div className="slide-up">
               <p className="text-lg mb-6 leading-relaxed text-white/90">
-                I'm a passionate graphic designer with over 5 years of experience creating 
+                I'm a passionate designer with over 5 years of experience creating 
                 compelling visual stories that connect brands with their audiences. My approach 
                 combines strategic thinking with creative excellence to deliver designs that 
                 not only look beautiful but also drive results.
