@@ -23,7 +23,7 @@ export const SEO = ({
   noindex = false,
   children,
 }: SEOProps) => {
-  const baseUrl = 'https://your-domain.com';
+  const baseUrl = 'https://abconnectportfolio.vercel.app';
   const defaultImage = `${baseUrl}/og-image.jpg`;
   const fullUrl = url || baseUrl;
   const metaImage = image || defaultImage;

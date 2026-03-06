@@ -51,7 +51,7 @@ export const generatePersonSchema = () => {
     name: 'Emeku Abel',
     jobTitle: 'Creative Graphic Designer',
     description: 'Creative graphic designer specializing in brand identity, UI/UX design, and digital illustrations',
-    url: 'https://your-domain.com',
+    url: 'https://abconnectportfolio.vercel.app',
     sameAs: [
       'https://www.linkedin.com/in/yourprofile',
       'https://twitter.com/yourusername',
@@ -89,7 +89,7 @@ export const generateBreadcrumbSchema = (items: Array<{ name: string; url: strin
  * Generate default meta tags for a page
  */
 export const generateMetaTags = (config: SEOConfig) => {
-  const baseUrl = 'https://your-domain.com';
+  const baseUrl = 'https://abconnectportfolio.vercel.app';
   const defaultImage = `${baseUrl}/og-image.jpg`;
   
   return {

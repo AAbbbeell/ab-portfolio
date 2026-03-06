@@ -27,11 +27,11 @@ const Index = () => {
         <title>Emeku Abel - Creative Graphic Designer | Portfolio</title>
         <meta name="description" content="Creative graphic designer specializing in brand identity, UI/UX design, and digital illustrations. View my portfolio of innovative design solutions and creative work." />
         <meta name="keywords" content="graphic designer, brand identity, UI/UX design, digital illustration, creative design, portfolio, Emeku Abel, logo design, web design" />
-        <link rel="canonical" href="https://your-domain.com/" />
+        <link rel="canonical" href="https://abconnectportfolio.vercel.app/" />
         
         <meta property="og:title" content="Emeku Abel - Creative Graphic Designer Portfolio" />
         <meta property="og:description" content="Professional graphic design portfolio showcasing branding, UI/UX, and creative digital solutions by Emeku Abel." />
-        <meta property="og:url" content="https://your-domain.com/" />
+        <meta property="og:url" content="https://abconnectportfolio.vercel.app/" />
         
         <meta name="twitter:title" content="Emeku Abel - Creative Graphic Designer" />
         <meta name="twitter:description" content="Creative graphic designer specializing in brand identity, UI/UX design, and digital illustrations." />
