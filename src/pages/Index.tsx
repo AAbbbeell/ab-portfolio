@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import Navigation from "../components/Navigation";
 import Hero from "../components/Hero";
 import Statistics from "../components/Statistics";
@@ -21,23 +22,39 @@ const Index = () => {
   }, []);
 
   return (
-    <main className="min-h-screen flex flex-col">
-      <Navigation />
-      <Hero />
-      <Statistics />
-      <About />
-      <Services />
-      <Skills />
-      <PortfolioPreview />
-      <Process />
-      <Qualifications />
-      <Testimonials />
-      <CTABanner />
-      <FAQ />
-      <ProjectCTA />
-      <Contact />
-      <Footer />
-    </main>
+    <>
+      <Helmet>
+        <title>Emeku Abel - Creative Graphic Designer | Portfolio</title>
+        <meta name="description" content="Creative graphic designer specializing in brand identity, UI/UX design, and digital illustrations. View my portfolio of innovative design solutions and creative work." />
+        <meta name="keywords" content="graphic designer, brand identity, UI/UX design, digital illustration, creative design, portfolio, Emeku Abel, logo design, web design" />
+        <link rel="canonical" href="https://your-domain.com/" />
+        
+        <meta property="og:title" content="Emeku Abel - Creative Graphic Designer Portfolio" />
+        <meta property="og:description" content="Professional graphic design portfolio showcasing branding, UI/UX, and creative digital solutions by Emeku Abel." />
+        <meta property="og:url" content="https://your-domain.com/" />
+        
+        <meta name="twitter:title" content="Emeku Abel - Creative Graphic Designer" />
+        <meta name="twitter:description" content="Creative graphic designer specializing in brand identity, UI/UX design, and digital illustrations." />
+      </Helmet>
+      
+      <main className="min-h-screen flex flex-col">
+        <Navigation />
+        <Hero />
+        <Statistics />
+        <About />
+        <Services />
+        <Skills />
+        <PortfolioPreview />
+        <Process />
+        <Qualifications />
+        <Testimonials />
+        <CTABanner />
+        <FAQ />
+        <ProjectCTA />
+        <Contact />
+        <Footer />
+      </main>
+    </>
   );
 };
 

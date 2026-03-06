@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { usePortfolioItems } from '@/hooks/usePortfolio';
 import { createPortfolioItem, updatePortfolioItem, deletePortfolioItem } from '@/services/portfolioService';
 import { PortfolioItem, categories } from '@/data/portfolioData';
@@ -210,8 +211,15 @@ const Admin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
+    <>
+      <Helmet>
+        <title>Admin Panel | Emeku Abel Portfolio</title>
+        <meta name="description" content="Portfolio administration panel" />
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
+      
+      <div className="min-h-screen bg-background">
+        <Navigation />
       
       <main className="pt-32 pb-20">
         <div className="container mx-auto px-6"><div className="flex justify-between items-center mb-8">
@@ -540,6 +548,7 @@ const Admin = () => {
 
       <Footer />
     </div>
+    </>
   );
 };
 

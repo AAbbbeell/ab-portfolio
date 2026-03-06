@@ -117,7 +117,6 @@ const About = () => {
               <button
                 onClick={() => {
                   // Add your resume download link here
-                  console.log('Download resume');
                 }}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary rounded-lg hover:bg-white/90 transition-all duration-300 font-semibold hover:scale-105"
               >

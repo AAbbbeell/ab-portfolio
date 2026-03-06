@@ -15,7 +15,14 @@ const Projects = () => {
         <title>Projects - Creative Portfolio | UI/UX Designer & Brand Specialist</title>
         <meta name="description" content="Explore my portfolio of creative projects including branding, UI/UX design, web design, and digital illustrations. See detailed case studies and project outcomes." />
         <meta name="keywords" content="portfolio, projects, UI UX design, branding, web design, case studies, creative work" />
-        <link rel="canonical" href="/projects" />
+        <link rel="canonical" href="https://your-domain.com/projects" />
+        
+        <meta property="og:title" content="Projects - Emeku Abel Portfolio" />
+        <meta property="og:description" content="Explore creative projects including branding, UI/UX design, web design, and digital illustrations." />
+        <meta property="og:url" content="https://your-domain.com/projects" />
+        
+        <meta name="twitter:title" content="Projects - Emeku Abel Portfolio" />
+        <meta name="twitter:description" content="Explore creative projects including branding, UI/UX design, web design, and digital illustrations." />
       </Helmet>
       
       <div className="min-h-screen bg-background">
