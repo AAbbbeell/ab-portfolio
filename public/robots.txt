@@ -6,7 +6,7 @@ Allow: /
 Disallow: /admin
 
 # Sitemap location
-Sitemap: https://abconnectportfolio.vercel.app/sitemap.xml
+Sitemap: https://abconnecttech.com/sitemap.xml
 
 # Specific bot configurations
 User-agent: Googlebot

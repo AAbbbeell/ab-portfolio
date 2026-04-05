@@ -6,7 +6,7 @@
   
   <!-- Homepage -->
   <url>
-    <loc>https://abconnectportfolio.vercel.app/</loc>
+    <loc>https://abconnecttech.com/</loc>
     <lastmod>2026-03-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -14,7 +14,7 @@
   
   <!-- Projects Page -->
   <url>
-    <loc>https://abconnectportfolio.vercel.app/projects</loc>
+    <loc>https://abconnecttech.com/projects</loc>
     <lastmod>2026-03-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
