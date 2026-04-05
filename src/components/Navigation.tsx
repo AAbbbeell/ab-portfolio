@@ -3,97 +3,132 @@ import { Link, useLocation } from 'react-router-dom';
 import { ThemeToggle } from './ThemeToggle';
 
 const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [hasPassedHero, setHasPassedHero] = useState(false);
   const location = useLocation();
   const isHomePage = location.pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 1);
+      if (!isHomePage) {
+        setHasPassedHero(true);
+        return;
+      }
+
+      const heroSection = document.getElementById('home');
+      if (!heroSection) {
+        setHasPassedHero(window.scrollY > 1);
+        return;
+      }
+
+      const heroBottom = heroSection.getBoundingClientRect().bottom;
+      setHasPassedHero(heroBottom <= 88);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener('resize', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, [isHomePage]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const navChipBase =
+    'relative px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-300';
+  const isHeroState = isHomePage && !hasPassedHero;
+
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-background/70 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/5'
-          : 'bg-background/60 backdrop-blur-md border-b border-white/5'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-transparent"
     >
       <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <Link 
+        <div
+          className="flex items-center justify-between px-3 py-2 transition-all duration-300"
+        >
+          <Link
             to="/"
-            className="text-foreground font-bold text-xl hover:text-primary smooth-transition relative"
+            className={`relative inline-flex items-center rounded-xl px-4 py-2 transition-all duration-300 ${
+              isHeroState
+                ? 'border border-white/35 bg-white/10 text-white hover:bg-white/20'
+                : 'border border-border/50 bg-background/50 text-foreground hover:border-primary/40 hover:bg-accent/70'
+            }`}
           >
-            <span className="relative z-10">Abconnect</span>
-            <div className="absolute inset-0 bg-primary/0 hover:bg-primary/5 rounded-lg -z-10 transition-colors duration-300"></div>
+            <span className={`text-[11px] uppercase tracking-[0.25em] mr-3 ${isHeroState ? 'text-white/80' : 'text-primary/90'}`}>
+              Studio
+            </span>
+            <span className="font-bold text-lg leading-none">Abconnect</span>
           </Link>
-          
-          <div className="hidden md:flex items-center gap-3">
+
+          <div
+            className={`hidden md:flex items-center gap-2 rounded-full p-1 backdrop-blur-md ${
+              isHeroState ? 'border border-white/30 bg-white/10' : 'border border-border/50'
+            }`}
+          >
             {isHomePage ? (
-              // Navigation for home page (scroll to sections)
               <>
                 {['Home', 'About', 'Work', 'Contact'].map((item) => (
                   <button
                     key={item}
                     onClick={() => scrollToSection(item.toLowerCase())}
-                    className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-2 hover:bg-white/10 hover:border-white/20 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 font-medium text-foreground group overflow-hidden"
+                    className={`${navChipBase} ${
+                      isHeroState
+                        ? 'text-white/90 hover:text-white hover:bg-white/20'
+                        : 'text-foreground/80 hover:text-foreground hover:bg-accent'
+                    }`}
                   >
-                    <span className="relative z-10">{item}</span>
-                    <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    {item}
                   </button>
                 ))}
                 <Link
                   to="/projects"
-                  className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-2 hover:bg-white/10 hover:border-white/20 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 font-medium text-foreground group overflow-hidden"
+                  className={`${navChipBase} ${
+                    isHeroState
+                      ? 'bg-white/20 text-white border border-white/35 hover:bg-white/30'
+                      : 'bg-primary/15 text-primary border border-primary/30 hover:bg-primary/20'
+                  }`}
                 >
-                  <span className="relative z-10">All Projects</span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  All Projects
                 </Link>
               </>
             ) : (
-              // Navigation for other pages (router links)
               <>
                 <Link
                   to="/"
-                  className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-2 hover:bg-white/10 hover:border-white/20 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 font-medium text-foreground group overflow-hidden"
+                  className={`${navChipBase} text-foreground/80 hover:text-foreground hover:bg-accent`}
                 >
-                  <span className="relative z-10">Home</span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  Home
                 </Link>
                 <Link
                   to="/projects"
-                  className={`relative backdrop-blur-sm border rounded-xl px-4 py-2 transition-all duration-300 font-medium group overflow-hidden ${
+                  className={`${navChipBase} ${
                     location.pathname === '/projects' 
-                      ? 'bg-primary/20 border-primary/30 text-primary shadow-lg shadow-primary/10' 
-                      : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 hover:shadow-lg hover:shadow-primary/5 text-foreground'
+                      ? 'bg-primary/15 border border-primary/30 text-primary' 
+                      : 'text-foreground/80 hover:text-foreground hover:bg-accent'
                   }`}
                 >
-                  <span className="relative z-10">Projects</span>
-                  {location.pathname !== '/projects' && (
-                    <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  )}
+                  Projects
                 </Link>
                 <button
                   onClick={() => scrollToSection('contact')}
-                  className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-2 hover:bg-white/10 hover:border-white/20 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 font-medium text-foreground group overflow-hidden"
+                  className={`${navChipBase} text-foreground/80 hover:text-foreground hover:bg-accent`}
                 >
-                  <span className="relative z-10">Contact</span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  Contact
                 </button>
               </>
             )}
-            <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-2 hover:bg-white/10 hover:border-white/20 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300">
+            <div
+              className={`rounded-full p-1.5 transition-all duration-300 ${
+                isHeroState
+                  ? 'border border-white/35 bg-white/10 hover:bg-white/20'
+                  : 'border border-border/50 bg-background/60 hover:bg-accent'
+              }`}
+            >
               <ThemeToggle />
             </div>
           </div>

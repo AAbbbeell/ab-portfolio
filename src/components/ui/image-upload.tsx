@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Upload, X, Loader2, Image as ImageIcon, Maximize2 } from 'lucide-react';
 import { uploadImage } from '@/lib/storage';
 import { cn } from '@/lib/utils';
@@ -34,7 +34,7 @@ export const ImageUpload = ({ value, onChange, folder = 'projects', label, class
     setIsDragging(false);
   }, []);
 
-  const handleUpload = async (file: File) => {
+  const handleUpload = useCallback(async (file: File) => {
     setIsUploading(true);
     setError(null);
 
@@ -52,7 +52,7 @@ export const ImageUpload = ({ value, onChange, folder = 'projects', label, class
     } finally {
       setIsUploading(false);
     }
-  };
+  }, [folder, onChange]);
 
   const handleDrop = useCallback(async (e: React.DragEvent) => {
     e.preventDefault();
@@ -67,7 +67,7 @@ export const ImageUpload = ({ value, onChange, folder = 'projects', label, class
     }
 
     await handleUpload(imageFile);
-  }, [folder, onChange]);
+  }, [handleUpload]);
 
   const handleFileInput = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -252,7 +252,10 @@ export const MultiImageUpload = ({ value, onChange, folder = 'projects', label, 
   const [error, setError] = useState<string | null>(null);
   const [selectedImage, setSelectedImage] = useState<{ url: string; dimensions: { width: number; height: number } | null } | null>(null);
 
-  const images = value ? value.split(',').map(url => url.trim()).filter(Boolean) : [];
+  const images = useMemo(
+    () => (value ? value.split(',').map(url => url.trim()).filter(Boolean) : []),
+    [value],
+  );
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -264,7 +267,7 @@ export const MultiImageUpload = ({ value, onChange, folder = 'projects', label, 
     setIsDragging(false);
   }, []);
 
-  const handleUpload = async (files: File[]) => {
+  const handleUpload = useCallback(async (files: File[]) => {
     setIsUploading(true);
     setError(null);
 
@@ -290,7 +293,7 @@ export const MultiImageUpload = ({ value, onChange, folder = 'projects', label, 
     } finally {
       setIsUploading(false);
     }
-  };
+  }, [folder, images, onChange]);
 
   const handleDrop = useCallback(async (e: React.DragEvent) => {
     e.preventDefault();
@@ -304,7 +307,7 @@ export const MultiImageUpload = ({ value, onChange, folder = 'projects', label, 
     }
 
     await handleUpload(files);
-  }, [folder, images, onChange]);
+  }, [handleUpload]);
 
   const handleFileInput = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []).filter(file => file.type.startsWith('image/'));

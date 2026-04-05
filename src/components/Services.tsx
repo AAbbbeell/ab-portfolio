@@ -23,7 +23,7 @@ const Services = () => {
       icon: Code,
       title: 'Web Development',
       description: 'Building responsive, performant websites with modern technologies and best practices.',
-      features: ['React/Next.js', 'Responsive Design', 'Performance Optimization', 'SEO']
+      features: ['React/Next.js', 'MERN Stack', 'Responsive Design', 'Performance Optimization', 'SEO']
     },
     {
       icon: Megaphone,

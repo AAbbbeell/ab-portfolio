@@ -158,25 +158,26 @@ const Admin = () => {
       setIsDialogOpen(false);
       setFormData(emptyForm);
       setEditingItem(null);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Save error:', error);
       
       let errorMessage = 'Failed to save item';
+      const message = error instanceof Error ? error.message : '';
       
       // Check for common error types
-      if (error?.message) {
-        errorMessage = error.message;
+      if (message) {
+        errorMessage = message;
         
         // RLS policy violation
-        if (error.message.includes('row-level security') || error.message.includes('policy')) {
+        if (message.includes('row-level security') || message.includes('policy')) {
           errorMessage = 'Permission denied. Please run the SQL script: supabase/migrations/enable_admin_access.sql';
         }
         // Network/connection error
-        else if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+        else if (message.includes('Failed to fetch') || message.includes('NetworkError')) {
           errorMessage = 'Connection error. Check your internet connection and Supabase URL in .env';
         }
         // Missing required fields
-        else if (error.message.includes('null value') || error.message.includes('violates not-null')) {
+        else if (message.includes('null value') || message.includes('violates not-null')) {
           errorMessage = 'A required field is missing. Please check your form data.';
         }
       }
