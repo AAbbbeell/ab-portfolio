@@ -1,6 +1,9 @@
 import { supabase } from '@/integrations/supabase/client';
 import { PortfolioItem } from '@/data/portfolioData';
 
+// Type-safe wrapper since portfolio_items table may not exist in generated types yet
+const fromPortfolio = () => supabase.from('portfolio_items' as any);
+
 export interface DatabasePortfolioItem {
   id: number;
   title: string;
