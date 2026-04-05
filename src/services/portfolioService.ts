@@ -56,7 +56,7 @@ const transformToPortfolioItem = (item: DatabasePortfolioItem): PortfolioItem =>
 
 // Fetch all published portfolio items
 export const getPortfolioItems = async (): Promise<PortfolioItem[]> => {
-  const { data, error } = await supabase
+  const { data, error } = await (supabase as any)
     .from('portfolio_items')
     .select('*')
     .eq('published', true)
@@ -72,7 +72,7 @@ export const getPortfolioItems = async (): Promise<PortfolioItem[]> => {
 
 // Fetch single portfolio item by ID
 export const getPortfolioItemById = async (id: number): Promise<PortfolioItem | null> => {
-  const { data, error } = await supabase
+  const { data, error } = await (supabase as any)
     .from('portfolio_items')
     .select('*')
     .eq('id', id)
@@ -89,7 +89,7 @@ export const getPortfolioItemById = async (id: number): Promise<PortfolioItem | 
 
 // Fetch portfolio items by category
 export const getPortfolioItemsByCategory = async (category: string): Promise<PortfolioItem[]> => {
-  const { data, error } = await supabase
+  const { data, error } = await (supabase as any)
     .from('portfolio_items')
     .select('*')
     .eq('category', category)
@@ -106,7 +106,7 @@ export const getPortfolioItemsByCategory = async (category: string): Promise<Por
 
 // Create new portfolio item (requires authentication)
 export const createPortfolioItem = async (item: Omit<DatabasePortfolioItem, 'id' | 'created_at' | 'updated_at'>) => {
-  const { data, error } = await supabase
+  const { data, error } = await (supabase as any)
     .from('portfolio_items')
     .insert([item])
     .select()
@@ -122,7 +122,7 @@ export const createPortfolioItem = async (item: Omit<DatabasePortfolioItem, 'id'
 
 // Update portfolio item (requires authentication)
 export const updatePortfolioItem = async (id: number, updates: Partial<DatabasePortfolioItem>) => {
-  const { data, error } = await supabase
+  const { data, error } = await (supabase as any)
     .from('portfolio_items')
     .update(updates)
     .eq('id', id)
@@ -139,7 +139,7 @@ export const updatePortfolioItem = async (id: number, updates: Partial<DatabaseP
 
 // Delete portfolio item (requires authentication)
 export const deletePortfolioItem = async (id: number) => {
-  const { error } = await supabase
+  const { error } = await (supabase as any)
     .from('portfolio_items')
     .delete()
     .eq('id', id);
