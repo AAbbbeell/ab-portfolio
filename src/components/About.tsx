@@ -1,150 +1,137 @@
-import bgHerooo from "@/assets/bg-herooo.jpeg";
-import { Download, Award, Target, Heart } from "lucide-react";
+import { ArrowRight, Award, Compass, Heart, Sparkles } from "lucide-react";
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const About = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
   const { ref: contentRef, isVisible: contentVisible } = useScrollReveal({ threshold: 0.1 });
 
-  const skills = [
-    "Brand Identity",
-    "UI/UX Design", 
-    "Print Design",
-    "Digital Illustration",
+  const competencies = [
+    "Brand Systems",
+    "UI/UX Design",
+    "Creative Direction",
+    "Visual Storytelling",
     "Web Design",
-    "Motion Graphics"
+    "Motion Graphics",
   ];
 
-  const highlights = [
+  const principles = [
     {
       icon: Award,
-      title: "Excellence",
-      description: "Committed to delivering exceptional quality in every project"
+      title: "Craft With Precision",
+      description: "Every color, grid, and interaction is intentional and tested against real user behavior.",
     },
     {
-      icon: Target,
-      title: "Results-Driven",
-      description: "Focused on achieving measurable business outcomes"
+      icon: Compass,
+      title: "Design With Strategy",
+      description: "I align design decisions with your business goals so visuals actually move outcomes.",
     },
     {
       icon: Heart,
-      title: "Passion",
-      description: "Deeply passionate about design and creative problem-solving"
-    }
+      title: "Build Human Connection",
+      description: "Strong brands feel personal. I design experiences people remember and trust.",
+    },
+  ];
+
+  const milestones = [
+    { value: "5+", label: "Years of hands-on design practice" },
+    { value: "150+", label: "Projects launched across industries" },
+    { value: "120+", label: "Clients and collaborators supported" },
   ];
 
   return (
-    <section
-      id="about"
-      className="py-20 bg-background text-foreground relative overflow-hidden"
-    >
-      {/* Background image */}
-      <div
-        className="absolute inset-0 w-full h-full"
-        style={{
-          backgroundImage: `url(${bgHerooo})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          filter: "blur(6px)",
-          zIndex: 0,
-        }}
-        aria-hidden="true"
-      ></div>
-      {/* Overlay for readability */}
-      <div className="absolute inset-0 bg-black/60 z-10"></div>
+    <section id="about" className="relative overflow-hidden bg-background py-24 text-foreground">
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
+        <div className="absolute top-1/3 -right-20 h-80 w-80 rounded-full bg-pink-400/10 blur-3xl" />
+        <div className="absolute -bottom-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--foreground)/0.03)_1px,transparent_1px)] [background-size:22px_22px]" />
+      </div>
 
-      <div className="container mx-auto px-6 relative z-20">
-        {/* Header */}
+      <div className="container relative z-10 mx-auto px-6">
         <div ref={headerRef} className={`text-center mb-16 scroll-fade-in ${headerVisible ? 'is-visible' : ''}`}>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
-            About Me
+          <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2">
+            <Sparkles className="h-4 w-4 text-primary" />
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">About Me</span>
+          </div>
+          <h2 className="mx-auto max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
+            I design clear, memorable brand experiences that feel as good as they perform.
           </h2>
-          <p className="text-white/80 text-lg max-w-2xl mx-auto">
-            Transforming ideas into visually stunning realities
+          <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground md:text-xl">
+            I am Emeku Abel, a creative designer blending visual direction and UX thinking to turn ideas into useful, beautiful products.
           </p>
         </div>
 
-        <div ref={contentRef} className={`flex flex-col lg:flex-row items-center gap-16 scroll-reveal ${contentVisible ? 'is-visible' : ''}`}>
-          {/* About Content */}
-          <div className="flex-1 order-2 lg:order-1">
-            <div className="slide-up">
-              <p className="text-lg mb-6 leading-relaxed text-white/90">
-                I'm a passionate designer with over 5 years of experience creating 
-                compelling visual stories that connect brands with their audiences. My approach 
-                combines strategic thinking with creative excellence to deliver designs that 
-                not only look beautiful but also drive results.
+        <div ref={contentRef} className={`grid gap-10 lg:grid-cols-12 scroll-reveal ${contentVisible ? 'is-visible' : ''}`}>
+          <div className="lg:col-span-7 space-y-8">
+            <div className="rounded-3xl border border-border/70 bg-card/70 p-8 backdrop-blur-md">
+              <p className="text-lg leading-relaxed text-foreground/90">
+                Over the last five years, I have helped startups and established businesses build identities and digital products that feel distinctive, modern, and human. My process is collaborative and insight-driven, moving from strategy to polished execution without losing clarity.
               </p>
-              <p className="text-lg mb-8 leading-relaxed text-white/90">
-                When I'm not designing, you can find me exploring new creative techniques, 
-                traveling for inspiration, or collaborating with other creative professionals 
-                to push the boundaries of what's possible in design.
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+                Outside client work, I study emerging design systems, experiment with motion, and refine micro-details that make interfaces feel premium.
               </p>
+            </div>
 
-              {/* Highlights */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                {highlights.map((highlight, index) => (
-                  <div
-                    key={index}
-                    className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300"
-                  >
-                    <highlight.icon className="h-8 w-8 text-white mb-3" strokeWidth={1.5} />
-                    <h3 className="text-lg font-semibold text-white mb-2">
-                      {highlight.title}
-                    </h3>
-                    <p className="text-sm text-white/70">
-                      {highlight.description}
-                    </p>
-                  </div>
-                ))}
+            <div className="grid gap-4 sm:grid-cols-3">
+              {milestones.map((item) => (
+                <div key={item.label} className="rounded-2xl border border-border/60 bg-card/60 p-5 backdrop-blur-sm">
+                  <p className="text-3xl font-extrabold text-primary">{item.value}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">{item.label}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-3">
+              {principles.map((principle) => (
+                <article
+                  key={principle.title}
+                  className="group rounded-2xl border border-border/60 bg-card/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-card"
+                >
+                  <principle.icon className="h-7 w-7 text-primary" strokeWidth={1.6} />
+                  <h3 className="mt-4 text-base font-semibold">{principle.title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{principle.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <aside className="lg:col-span-5">
+            <div className="rounded-3xl border border-primary/25 bg-gradient-to-b from-primary/10 via-card/80 to-card/90 p-8 backdrop-blur-md lg:sticky lg:top-28">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/15 px-3 py-1.5">
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Profile</span>
               </div>
 
-              {/* Skills */}
-              <div className="mb-8">
-                <h3 className="text-xl font-semibold text-white mb-4">Core Competencies</h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                  {skills.map((skill, index) => (
-                    <div
+              <h3 className="mt-5 text-3xl font-bold">Emeku Abel</h3>
+              <p className="mt-2 text-base text-muted-foreground">Creative Designer</p>
+
+              <div className="mt-6 rounded-2xl border border-border/60 bg-background/60 p-5">
+                <p className="text-sm uppercase tracking-[0.16em] text-muted-foreground">Core Competencies</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {competencies.map((skill) => (
+                    <span
                       key={skill}
-                      className={`bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg p-3 text-center hover:bg-white/20 transition-all duration-300 slide-up delay-${index * 100 + 200}`}
+                      className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-primary"
                     >
-                      <span className="text-sm font-medium text-white">{skill}</span>
-                    </div>
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </div>
 
-              {/* CTA Button */}
               <button
-                onClick={() => {
-                  // Add your resume download link here
-                }}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary rounded-lg hover:bg-white/90 transition-all duration-300 font-semibold hover:scale-105"
+                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
               >
-                <Download className="h-5 w-5" />
-                <span>Download Resume</span>
+                Let&apos;s Work Together
+                <ArrowRight className="h-4 w-4" />
               </button>
-            </div>
-          </div>
 
-          {/* Profile Card */}
-          <div className="slide-up delay-300 mb-10 lg:mb-0 order-1 lg:order-2">
-            <div className="relative">
-              <div className="w-80 h-80 mx-auto gradient-bg rounded-3xl rotate-6 float-animation"></div>
-              <div className="absolute inset-0 w-80 h-80 mx-auto bg-card rounded-3xl -rotate-3 shadow-2xl flex items-center justify-center border-2 border-white/20 backdrop-blur-sm">
-                <div className="text-center">
-                  <div className="w-32 h-32 border-2 border-primary rounded-2xl mx-auto mb-6 flex items-center justify-center bg-gradient-to-br from-primary/20 to-purple-600/20 backdrop-blur-sm">
-                    <span className="text-foreground text-4xl font-bold">EA</span>
-                  </div>
-                  <h3 className="text-2xl font-bold mb-2 text-foreground">Emeku Abel</h3>
-                  <p className="text-muted-foreground mb-4">Creative Designer</p>
-                  <div className="flex items-center justify-center gap-2">
-                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                    <span className="text-sm text-muted-foreground">Available for projects</span>
-                  </div>
-                </div>
+              <div className="mt-5 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                Available for freelance projects
               </div>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
