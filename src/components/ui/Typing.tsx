@@ -12,7 +12,7 @@ const Typing: React.FC<TypingProps> = ({ words, speed = 100, pause = 1200, class
 	const [wordIndex, setWordIndex] = useState(0);
 	const [charIndex, setCharIndex] = useState(0);
 	const [deleting, setDeleting] = useState(false);
-	const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
 	useEffect(() => {
 		if (timeoutRef.current) clearTimeout(timeoutRef.current);
