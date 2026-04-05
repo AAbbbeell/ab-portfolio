@@ -6,7 +6,7 @@ This document provides instructions for configuring SEO settings across your por
 
 ### 1. Update Domain URLs
 
-Replace `https://your-domain.com` with your actual domain in the following files:
+Use your current domain `https://abconnecttech.com` in the following files:
 
 - [ ] `index.html` - Update canonical URLs, Open Graph URLs, and structured data
 - [ ] `public/sitemap.xml` - Update all URL locations
@@ -24,19 +24,17 @@ Update your social media profiles in:
 - [ ] `src/lib/seo.ts` - Update `generatePersonSchema()` function
 
 Current placeholders to replace:
-- `https://www.linkedin.com/in/yourprofile`
-- `https://twitter.com/yourusername`
-- `https://www.behance.net/yourprofile`
-- `https://dribbble.com/yourprofile`
-- `@yourusername` (Twitter handle)
+- `https://www.linkedin.com/in/emeku-abel`
+- `https://x.com/abconnect__?s=21`
+- `@abconnect__` (Twitter/X handle)
 
 ### 3. Create Open Graph Images
 
 Create and add the following images:
 
 - [ ] `/public/og-image.jpg` - 1200x630px - Main Open Graph image
-- [ ] `/public/apple-touch-icon.png` - 180x180px - Apple touch icon
-- [ ] `/public/favicon.svg` - Scalable favicon
+- [ ] `/public/profile-image.jpg` - Profile image used in structured data
+- [ ] `/public/favicon.ico` - Site icon used for favicon and Apple touch icon
 
 **Recommended specs:**
 - Format: JPG or PNG
@@ -49,6 +47,8 @@ Create and add the following images:
 Ensure these favicon files exist in `/public/`:
 
 - [ ] `favicon.ico` - 16x16, 32x32, 48x48px multi-size ICO
+
+Optional (if you decide to use dedicated assets later):
 - [ ] `favicon.svg` - Scalable SVG version
 - [ ] `apple-touch-icon.png` - 180x180px for iOS
 
@@ -59,7 +59,7 @@ Once deployed, submit your sitemap:
 **Google Search Console:**
 1. Go to https://search.google.com/search-console
 2. Add your property
-3. Submit `https://your-domain.com/sitemap.xml`
+3. Submit `https://abconnecttech.com/sitemap.xml`
 
 **Bing Webmaster Tools:**
 1. Go to https://www.bing.com/webmasters
@@ -69,7 +69,7 @@ Once deployed, submit your sitemap:
 ### 6. Verify robots.txt
 
 After deployment, verify robots.txt is accessible:
-- Visit: `https://your-domain.com/robots.txt`
+- Visit: `https://abconnecttech.com/robots.txt`
 - Ensure it's not blocked by hosting provider
 
 ## 🚀 Advanced SEO Features
@@ -128,8 +128,8 @@ function MyPage() {
         title="Page Title | Emeku Abel"
         description="Page description for search engines"
         keywords="keyword1, keyword2, keyword3"
-        image="https://your-domain.com/page-image.jpg"
-        url="https://your-domain.com/page-url"
+        image="https://abconnecttech.com/page-image.jpg"
+        url="https://abconnecttech.com/page-url"
         structuredData={structuredData}
       />
       {/* Your page content */}
@@ -184,7 +184,7 @@ function MyPage() {
 
 ## 🎯 Next Steps
 
-1. Replace all URL placeholders with your actual domain
+1. Verify all canonical, Open Graph, and sitemap URLs use `https://abconnecttech.com`
 2. Create and upload Open Graph images
 3. Deploy the site
 4. Submit sitemap to Google and Bing

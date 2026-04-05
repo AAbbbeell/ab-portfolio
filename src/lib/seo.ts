@@ -53,10 +53,8 @@ export const generatePersonSchema = () => {
     description: 'Creative graphic designer specializing in brand identity, UI/UX design, and digital illustrations',
     url: 'https://abconnecttech.com',
     sameAs: [
-      'https://www.linkedin.com/in/yourprofile',
-      'https://twitter.com/yourusername',
-      'https://www.behance.net/yourprofile',
-      'https://dribbble.com/yourprofile',
+      'https://www.linkedin.com/in/emeku-abel',
+      'https://x.com/abconnect__?s=21',
     ],
     knowsAbout: [
       'Graphic Design',
