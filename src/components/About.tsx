@@ -6,15 +6,6 @@ const About = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
   const { ref: contentRef, isVisible: contentVisible } = useScrollReveal({ threshold: 0.1 });
 
-  const skills = [
-    "Brand Identity",
-    "UI/UX Design", 
-    "Print Design",
-    "Digital Illustration",
-    "Web Design",
-    "Motion Graphics"
-  ];
-
   const highlights = [
     {
       icon: Award,
@@ -51,99 +42,68 @@ const About = () => {
         aria-hidden="true"
       ></div>
       {/* Overlay for readability */}
-      <div className="absolute inset-0 bg-black/60 z-10"></div>
+      <div className="absolute inset-0 bg-black/70 z-10"></div>
 
       <div className="container mx-auto px-6 relative z-20">
-        {/* Header */}
-        <div ref={headerRef} className={`text-center mb-16 scroll-fade-in ${headerVisible ? 'is-visible' : ''}`}>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
-            About Me
-          </h2>
-          <p className="text-white/80 text-lg max-w-2xl mx-auto">
-            Transforming ideas into visually stunning realities
-          </p>
-        </div>
-
-        <div ref={contentRef} className={`flex flex-col lg:flex-row items-center gap-16 scroll-reveal ${contentVisible ? 'is-visible' : ''}`}>
-          {/* About Content */}
-          <div className="flex-1 order-2 lg:order-1">
-            <div className="slide-up">
-              <p className="text-lg mb-6 leading-relaxed text-white/90">
-                I'm a passionate designer with over 5 years of experience creating 
-                compelling visual stories that connect brands with their audiences. My approach 
-                combines strategic thinking with creative excellence to deliver designs that 
-                not only look beautiful but also drive results.
-              </p>
-              <p className="text-lg mb-8 leading-relaxed text-white/90">
-                When I'm not designing, you can find me exploring new creative techniques, 
-                traveling for inspiration, or collaborating with other creative professionals 
-                to push the boundaries of what's possible in design.
-              </p>
-
-              {/* Highlights */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                {highlights.map((highlight, index) => (
-                  <div
-                    key={index}
-                    className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300"
-                  >
-                    <highlight.icon className="h-8 w-8 text-white mb-3" strokeWidth={1.5} />
-                    <h3 className="text-lg font-semibold text-white mb-2">
-                      {highlight.title}
-                    </h3>
-                    <p className="text-sm text-white/70">
-                      {highlight.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Skills */}
-              <div className="mb-8">
-                <h3 className="text-xl font-semibold text-white mb-4">Core Competencies</h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                  {skills.map((skill, index) => (
-                    <div
-                      key={skill}
-                      className={`bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg p-3 text-center hover:bg-white/20 transition-all duration-300 slide-up delay-${index * 100 + 200}`}
-                    >
-                      <span className="text-sm font-medium text-white">{skill}</span>
+        <div ref={contentRef} className={`flex flex-col lg:flex-row items-center gap-12 lg:gap-20 scroll-reveal ${contentVisible ? 'is-visible' : ''}`}>
+          
+          {/* Profile Image - Left Side */}
+          <div className="flex-shrink-0 slide-up">
+            <div className="relative">
+              {/* White blob/cutout shape behind the image */}
+              <div className="absolute -inset-4 bg-white/10 rounded-[40%_60%_50%_50%/60%_40%_60%_40%] blur-sm"></div>
+              <div className="relative w-72 h-96 md:w-80 md:h-[28rem] lg:w-96 lg:h-[32rem] overflow-hidden rounded-[40%_60%_50%_50%/60%_40%_60%_40%]">
+                <div className="w-full h-full bg-gradient-to-br from-primary/30 to-purple-600/30 flex items-center justify-center">
+                  <div className="text-center">
+                    <div className="w-32 h-32 border-2 border-white/40 rounded-2xl mx-auto mb-6 flex items-center justify-center bg-white/10 backdrop-blur-sm">
+                      <span className="text-white text-5xl font-bold">EA</span>
                     </div>
-                  ))}
+                    <p className="text-white/60 text-sm">Creative Designer</p>
+                  </div>
                 </div>
               </div>
-
-              {/* CTA Button */}
-              <button
-                onClick={() => {
-                  // Add your resume download link here
-                }}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary rounded-lg hover:bg-white/90 transition-all duration-300 font-semibold hover:scale-105"
-              >
-                <Download className="h-5 w-5" />
-                <span>Download Resume</span>
-              </button>
             </div>
           </div>
 
-          {/* Profile Card */}
-          <div className="slide-up delay-300 mb-10 lg:mb-0 order-1 lg:order-2">
-            <div className="relative">
-              <div className="w-80 h-80 mx-auto gradient-bg rounded-3xl rotate-6 float-animation"></div>
-              <div className="absolute inset-0 w-80 h-80 mx-auto bg-card rounded-3xl -rotate-3 shadow-2xl flex items-center justify-center border-2 border-white/20 backdrop-blur-sm">
-                <div className="text-center">
-                  <div className="w-32 h-32 border-2 border-primary rounded-2xl mx-auto mb-6 flex items-center justify-center bg-gradient-to-br from-primary/20 to-purple-600/20 backdrop-blur-sm">
-                    <span className="text-foreground text-4xl font-bold">EA</span>
-                  </div>
-                  <h3 className="text-2xl font-bold mb-2 text-foreground">Emeku Abel</h3>
-                  <p className="text-muted-foreground mb-4">Creative Designer</p>
-                  <div className="flex items-center justify-center gap-2">
-                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                    <span className="text-sm text-muted-foreground">Available for projects</span>
-                  </div>
+          {/* Text Content - Right Side */}
+          <div className="flex-1 slide-up delay-200">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-8">
+              Hey, I'm <span className="italic font-serif">Abel,</span> and I'm a firm believer that great design is for{" "}
+              <span className="text-primary">everyone.</span>
+            </h2>
+
+            <p className="text-lg md:text-xl text-white/70 leading-relaxed mb-10">
+              That's why I'm passionate about sharing the knowledge, skills, and insights I've gained from growing a successful design career over 5 years and working with brands that demand excellence.
+            </p>
+
+            {/* Highlights */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+              {highlights.map((highlight, index) => (
+                <div
+                  key={index}
+                  className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5 hover:bg-white/10 transition-all duration-300"
+                >
+                  <highlight.icon className="h-7 w-7 text-primary mb-3" strokeWidth={1.5} />
+                  <h3 className="text-base font-semibold text-white mb-1">
+                    {highlight.title}
+                  </h3>
+                  <p className="text-sm text-white/50">
+                    {highlight.description}
+                  </p>
                 </div>
-              </div>
+              ))}
             </div>
+
+            {/* CTA Button */}
+            <button
+              onClick={() => {
+                // Add your resume download link here
+              }}
+              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-all duration-300 font-semibold hover:scale-105"
+            >
+              <Download className="h-5 w-5" />
+              <span>Download Resume</span>
+            </button>
           </div>
         </div>
       </div>
