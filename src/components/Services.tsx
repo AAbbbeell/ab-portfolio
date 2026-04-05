@@ -1,5 +1,4 @@
-import { Palette, MonitorSmartphone, Code, Megaphone, Video, Package } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import { Palette, MonitorSmartphone, Code, Megaphone, Video, Package, ArrowUpRight } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const Services = () => {
@@ -8,105 +7,129 @@ const Services = () => {
 
   const services = [
     {
+      icon: Code,
+      title: 'Software Development',
+      description: 'Building responsive, performant web & mobile applications with modern technologies.',
+      tags: ['React/Next.js', 'MERN Stack', 'Mobile Apps', 'APIs'],
+      accent: 'from-primary/20 to-primary/5',
+    },
+    {
       icon: Palette,
-      title: 'Brand Identity Design',
-      description: 'Creating unique and memorable brand identities that capture your essence and resonate with your audience.',
-      features: ['Logo Design', 'Brand Guidelines', 'Visual Identity', 'Color Systems']
+      title: 'Brand Identity',
+      description: 'Creating unique and memorable brand identities that capture your essence.',
+      tags: ['Logo Design', 'Brand Guidelines', 'Visual Identity', 'Color Systems'],
+      accent: 'from-purple-500/20 to-purple-500/5',
     },
     {
       icon: MonitorSmartphone,
       title: 'UI/UX Design',
-      description: 'Designing intuitive and beautiful user interfaces that provide exceptional user experiences across all devices.',
-      features: ['User Research', 'Wireframing', 'Prototyping', 'User Testing']
-    },
-    {
-      icon: Code,
-      title: 'Web Development',
-      description: 'Building responsive, performant websites with modern technologies and best practices.',
-      features: ['React/Next.js', 'MERN Stack', 'Responsive Design', 'Performance Optimization', 'SEO']
+      description: 'Designing intuitive interfaces that provide exceptional user experiences.',
+      tags: ['User Research', 'Wireframing', 'Prototyping', 'User Testing'],
+      accent: 'from-primary/20 to-primary/5',
     },
     {
       icon: Megaphone,
       title: 'Digital Marketing',
-      description: 'Strategic digital marketing solutions to boost your online presence and reach your target audience.',
-      features: ['Social Media', 'Content Strategy', 'Analytics', 'Campaign Management']
+      description: 'Strategic marketing solutions to boost your online presence and reach.',
+      tags: ['Social Media', 'Content Strategy', 'Analytics', 'Campaigns'],
+      accent: 'from-purple-500/20 to-purple-500/5',
     },
     {
       icon: Video,
       title: 'Motion Graphics',
-      description: 'Eye-catching animations and motion graphics that bring your brand story to life.',
-      features: ['Animation', 'Video Editing', 'Motion Design', 'Visual Effects']
+      description: 'Eye-catching animations and motion graphics that bring your brand to life.',
+      tags: ['Animation', 'Video Editing', 'Motion Design', 'VFX'],
+      accent: 'from-primary/20 to-primary/5',
     },
     {
       icon: Package,
       title: 'Print Design',
-      description: 'Professional print materials that make a lasting impression in the physical world.',
-      features: ['Business Cards', 'Brochures', 'Packaging', 'Marketing Materials']
-    }
+      description: 'Professional print materials that make a lasting impression.',
+      tags: ['Business Cards', 'Brochures', 'Packaging', 'Merch'],
+      accent: 'from-purple-500/20 to-purple-500/5',
+    },
   ];
 
   return (
-    <section id="services" className="py-20 bg-background relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+    <section id="services" className="py-24 bg-muted/30 relative overflow-hidden">
+      {/* Decorative elements */}
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div ref={headerRef} className={`text-center mb-16 scroll-fade-in ${headerVisible ? 'is-visible' : ''}`}>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            Services I Offer
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Comprehensive design and development solutions tailored to bring your vision to life
-          </p>
+        <div ref={headerRef} className={`mb-16 scroll-fade-in ${headerVisible ? 'is-visible' : ''}`}>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase bg-primary/10 text-primary mb-4">
+                What I Do
+              </span>
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground">
+                Services I <span className="gradient-text">Offer</span>
+              </h2>
+            </div>
+            <p className="text-muted-foreground text-lg max-w-md">
+              End-to-end creative and technical solutions — from concept to launch.
+            </p>
+          </div>
         </div>
 
-        <div ref={gridRef} className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 scroll-reveal ${gridVisible ? 'is-visible' : ''}`}>
+        <div
+          ref={gridRef}
+          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 scroll-reveal ${gridVisible ? 'is-visible' : ''}`}
+        >
           {services.map((service, index) => (
-            <Card
+            <div
               key={index}
-              className="group relative border-border hover:border-primary/50 transition-all duration-500 hover:shadow-xl hover:-translate-y-2 overflow-hidden"
+              className="group relative rounded-2xl border border-border/60 bg-card p-8 transition-all duration-500 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1"
+              style={{ animationDelay: `${index * 100}ms` }}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/10 transition-all duration-500"></div>
-              
-              <CardContent className="p-8 relative z-10">
-                <div className="mb-6">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
-                    <service.icon className="h-8 w-8 text-primary" strokeWidth={1.5} />
+              {/* Gradient overlay on hover */}
+              <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${service.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+
+              <div className="relative z-10">
+                {/* Icon + Arrow */}
+                <div className="flex items-start justify-between mb-6">
+                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
+                    <service.icon className="h-7 w-7 text-primary" strokeWidth={1.5} />
                   </div>
+                  <ArrowUpRight className="h-5 w-5 text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
                 </div>
 
-                <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors duration-300">
+                {/* Title */}
+                <h3 className="text-xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors duration-300">
                   {service.title}
                 </h3>
 
-                <p className="text-muted-foreground mb-6 leading-relaxed">
+                {/* Description */}
+                <p className="text-muted-foreground text-sm leading-relaxed mb-6">
                   {service.description}
                 </p>
 
-                <div className="space-y-2">
-                  {service.features.map((feature, featureIndex) => (
-                    <div key={featureIndex} className="flex items-center gap-2">
-                      <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
-                      <span className="text-sm text-foreground/80">{feature}</span>
-                    </div>
+                {/* Tags */}
+                <div className="flex flex-wrap gap-2">
+                  {service.tags.map((tag, tagIndex) => (
+                    <span
+                      key={tagIndex}
+                      className="inline-block px-3 py-1 text-xs font-medium rounded-full bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors duration-300"
+                    >
+                      {tag}
+                    </span>
                   ))}
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           ))}
         </div>
 
-        {/* CTA at the bottom */}
-        <div className="text-center mt-16">
-          <p className="text-lg text-muted-foreground mb-6">
-            Don't see what you're looking for?
-          </p>
+        {/* Bottom CTA */}
+        <div className="mt-16 text-center">
+          <p className="text-muted-foreground mb-4">Need something custom?</p>
           <button
             onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="px-8 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors duration-300 font-semibold"
+            className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-colors duration-300 font-semibold group"
           >
-            Let's Discuss Your Project
+            Let's Talk
+            <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
           </button>
         </div>
       </div>
