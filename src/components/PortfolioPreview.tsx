@@ -37,7 +37,7 @@ const PortfolioPreview = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold mb-4 text-foreground"
           >
-            Featured Work
+            Featured<span className="gradient-text"> work</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}

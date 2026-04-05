@@ -32,7 +32,7 @@ const Contact = () => {
         <div className="max-w-4xl mx-auto">
           <div ref={headerRef} className={`text-center mb-16 scroll-fade-in ${headerVisible ? 'is-visible' : ''}`}>
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-              Let's Work Together
+              Let's <span className="gradient-text">Work</span> Together
             </h2>
             <p className="text-xl text-foreground/90 max-w-2xl mx-auto">
               Ready to bring your vision to life? Let's discuss your project and create something amazing together.

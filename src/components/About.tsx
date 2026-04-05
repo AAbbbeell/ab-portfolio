@@ -49,12 +49,8 @@ const About = () => {
 
       <div className="container relative z-10 mx-auto px-6">
         <div ref={headerRef} className={`text-center mb-16 scroll-fade-in ${headerVisible ? 'is-visible' : ''}`}>
-          <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2">
-            <Sparkles className="h-4 w-4 text-primary" />
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">About Me</span>
-          </div>
           <h2 className="mx-auto max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
-            I design clear, memorable brand experiences that feel as good as they perform.
+            I design <span className="gradient-text">clear, memorable brand experiences</span> that feel as good as they perform.
           </h2>
           <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground md:text-xl">
             I am Emeku Abel, a creative designer blending visual direction and UX thinking to turn ideas into useful, beautiful products.

@@ -54,11 +54,8 @@ const FAQ = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div ref={headerRef} className={`text-center mb-16 scroll-fade-in ${headerVisible ? 'is-visible' : ''}`}>
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 mb-6">
-            <HelpCircle className="h-8 w-8 text-primary" />
-          </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            Frequently Asked Questions
+            Frequently <span className="gradient-text">Asked</span> Questions
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Everything you need to know about working with me

@@ -61,7 +61,6 @@ const Services = () => {
         {/* Header */}
         <div ref={headerRef} className={`mb-20 text-center scroll-fade-in ${headerVisible ? 'is-visible' : ''}`}>
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase bg-primary/10 text-primary mb-6">
-            <Sparkles className="h-3.5 w-3.5" />
             Services
           </div>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
@@ -119,10 +118,6 @@ const Services = () => {
                 </div>
 
                 {/* Learn more link */}
-                <div className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors duration-300">
-                  <span>Learn more</span>
-                  <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
-                </div>
               </div>
             </div>
           ))}
