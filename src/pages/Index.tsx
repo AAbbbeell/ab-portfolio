@@ -9,7 +9,6 @@ import PortfolioPreview from "../components/PortfolioPreview";
 import Process from "../components/Process";
 import Qualifications from "../components/Qualifications";
 import Testimonials from "../components/Testimonials";
-import CTABanner from "../components/CTABanner";
 import FAQ from "../components/FAQ";
 import ProjectCTA from "../components/ProjectCTA";
 import Contact from "../components/Contact";
@@ -51,7 +50,6 @@ const Index = () => {
         <Process />
         <Qualifications />
         <Testimonials />
-        <CTABanner />
         <FAQ />
         <ProjectCTA />
         <Contact />
