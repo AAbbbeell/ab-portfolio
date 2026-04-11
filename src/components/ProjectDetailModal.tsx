@@ -34,7 +34,6 @@ const ProjectDetailModal = ({ project, isOpen, onClose }: ProjectDetailModalProp
       <DialogContent className="max-h-[92vh] max-w-5xl overflow-y-auto rounded-2xl border border-border/70 bg-background p-0 sm:rounded-3xl">
         <DialogHeader className="border-b border-border/60 bg-card/60 p-4 sm:p-6 md:p-8">
           <div className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-border/60 bg-background/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:px-3 sm:text-xs sm:tracking-[0.18em]">
-            <Sparkles className="h-3.5 w-3.5" />
             Project Breakdown
           </div>
 
@@ -60,7 +59,7 @@ const ProjectDetailModal = ({ project, isOpen, onClose }: ProjectDetailModalProp
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.3 }}
-                      className="group relative aspect-[16/10] cursor-pointer overflow-hidden rounded-xl border border-border/70 bg-muted sm:rounded-2xl"
+                      className="group relative aspect-[2047/2560] cursor-pointer overflow-hidden rounded-xl border border-border/70 bg-muted sm:rounded-2xl"
                       onClick={() => handleImageClick(image, index)}
                     >
                       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />

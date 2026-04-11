@@ -26,7 +26,7 @@ const ProjectCard = ({ project, index, onViewDetails }: ProjectCardProps) => {
       transition={{ duration: 0.3, delay: index * 0.1 }}
       className="group relative flex min-h-[420px] flex-col overflow-hidden rounded-3xl border border-border/60 bg-card/80 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:min-h-[460px]"
     >
-      <div className="relative aspect-[16/11] overflow-hidden">
+      <div className="relative aspect-[2047/2560] overflow-hidden bg-muted/40">
         <img
           src={project.image}
           alt={project.title}
