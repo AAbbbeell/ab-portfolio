@@ -25,7 +25,7 @@ const Contact = () => {
     setIsSending(true);
 
     const recipient = 'emekuabel@gmail.com';
-    const subject = encodeURIComponent(`New portfolio inquiry from ${formData.name}`);
+    const subject = encodeURIComponent(`New inquiry from ${formData.name}`);
     const body = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
     );
