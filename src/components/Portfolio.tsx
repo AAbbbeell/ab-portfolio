@@ -69,7 +69,6 @@ const Portfolio = () => {
           className="mb-8 rounded-3xl border border-border/60 bg-card/60 p-5 backdrop-blur-sm sm:mb-10 sm:p-7 md:p-10"
         >
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:text-xs sm:tracking-[0.2em]">
-            <Sparkles className="h-3.5 w-3.5" />
             Selected Case Studies
           </p>
 
