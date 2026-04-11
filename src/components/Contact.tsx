@@ -3,20 +3,42 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { useToast } from '@/hooks/use-toast';
 
 const Contact = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
   const { ref: contentRef, isVisible: contentVisible } = useScrollReveal({ threshold: 0.1 });
+  const { toast } = useToast();
 
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: ''
   });
+  const [isSending, setIsSending] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
+
+    if (isSending) return;
+
+    setIsSending(true);
+
+    const recipient = 'emekuabel@gmail.com';
+    const subject = encodeURIComponent(`New portfolio inquiry from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    );
+
+    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+
+    toast({
+      title: 'Email Draft Opened',
+      description: 'Your email app should open with a prefilled message.',
+    });
+
+    setFormData({ name: '', email: '', message: '' });
+    setIsSending(false);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -47,7 +69,7 @@ const Contact = () => {
                 <div className="flex items-center space-x-4">
                   <div>
                     <p className="font-semibold">Email</p>
-                    <p className="text-foreground/90">emekuabel@gmail</p>
+                    <p className="text-foreground/90">emekuabel@gmail.com</p>
                   </div>
                 </div>
                 
@@ -109,9 +131,10 @@ const Contact = () => {
                 
                 <Button 
                   type="submit"
+                  disabled={isSending}
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-3 rounded-xl smooth-transition"
                 >
-                  Send Message
+                  {isSending ? 'Opening Email...' : 'Send Message'}
                 </Button>
               </form>
             </div>
