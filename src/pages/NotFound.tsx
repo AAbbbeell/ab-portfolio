@@ -1,6 +1,6 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import SEO from "@/components/SEO";
 
 const NotFound = () => {
   const location = useLocation();
@@ -11,11 +11,11 @@ const NotFound = () => {
 
   return (
     <>
-      <Helmet>
-        <title>404 - Page Not Found | Emeku Abel Portfolio</title>
-        <meta name="description" content="The page you are looking for could not be found. Return to Emeku Abel's portfolio homepage." />
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
+      <SEO
+        title="404 - Page Not Found | Emeku Abel Portfolio"
+        description="The page you are looking for could not be found. Return to Emeku Abel's portfolio homepage."
+        noindex
+      />
       
       <div className="flex min-h-screen items-center justify-center bg-gray-100">
       <div className="text-center">

@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { usePortfolioItems } from '@/hooks/usePortfolio';
 import { createPortfolioItem, updatePortfolioItem, deletePortfolioItem } from '@/services/portfolioService';
 import { PortfolioItem, categories } from '@/data/portfolioData';
@@ -18,6 +17,7 @@ import { ImageUpload, MultiImageUpload } from '@/components/ui/image-upload';
 import { Plus, Edit2, Trash2, Loader2, Save, X, AlertCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useQueryClient } from '@tanstack/react-query';
+import SEO from '@/components/SEO';
 
 interface FormData {
   title: string;
@@ -213,11 +213,11 @@ const Admin = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Admin Panel | Emeku Abel Portfolio</title>
-        <meta name="description" content="Portfolio administration panel" />
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
+      <SEO
+        title="Admin Panel | Emeku Abel Portfolio"
+        description="Portfolio administration panel"
+        noindex
+      />
       
       <div className="min-h-screen bg-background">
         <Navigation />

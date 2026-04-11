@@ -1,9 +1,14 @@
 import { Helmet } from 'react-helmet-async';
-import { SEOConfig } from '@/lib/seo';
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  SEOConfig,
+} from '@/lib/seo';
 
 interface SEOProps extends SEOConfig {
   children?: React.ReactNode;
-  structuredData?: object | object[];
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
 }
 
@@ -23,10 +28,10 @@ export const SEO = ({
   noindex = false,
   children,
 }: SEOProps) => {
-  const baseUrl = 'https://abconnecttech.com';
-  const defaultImage = `${baseUrl}/og-image.jpg`;
-  const fullUrl = url || baseUrl;
-  const metaImage = image || defaultImage;
+  const fullUrl = url || SITE_URL;
+  const metaImage = image || DEFAULT_OG_IMAGE;
+  const imageAlt = `${SITE_NAME} preview image`;
+  const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
   return (
     <Helmet>
@@ -37,13 +42,10 @@ export const SEO = ({
       {keywords && <meta name="keywords" content={keywords} />}
       {author && <meta name="author" content={author} />}
       <link rel="canonical" href={fullUrl} />
+      <meta name="theme-color" content="#0f172a" />
       
       {/* Robots */}
-      {noindex ? (
-        <meta name="robots" content="noindex, nofollow" />
-      ) : (
-        <meta name="robots" content="index, follow" />
-      )}
+      <meta name="robots" content={robotsContent} />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
@@ -51,7 +53,11 @@ export const SEO = ({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={metaImage} />
+      <meta property="og:image:alt" content={imageAlt} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
       <meta property="og:site_name" content="Emeku Abel Portfolio" />
+      <meta property="og:locale" content="en_US" />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
@@ -59,15 +65,14 @@ export const SEO = ({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={metaImage} />
+      <meta name="twitter:image:alt" content={imageAlt} />
+      <meta name="twitter:creator" content="@abconnect__" />
+      <meta name="twitter:site" content="@abconnect__" />
 
       {/* Structured Data */}
       {structuredData && (
         <script type="application/ld+json">
-          {JSON.stringify(
-            Array.isArray(structuredData) ? structuredData : structuredData,
-            null,
-            2
-          )}
+          {JSON.stringify(structuredData, null, 2)}
         </script>
       )}
 

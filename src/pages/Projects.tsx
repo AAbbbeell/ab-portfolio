@@ -1,8 +1,9 @@
-import { Helmet } from "react-helmet-async";
 import { useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import Portfolio from "@/components/Portfolio";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
+import { generateBreadcrumbSchema } from "@/lib/seo";
 
 const Projects = () => {
   useEffect(() => {
@@ -11,19 +12,16 @@ const Projects = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Projects - Creative Portfolio | UI/UX Designer & Brand Specialist</title>
-        <meta name="description" content="Explore my portfolio of creative projects including branding, UI/UX design, web design, and digital illustrations. See detailed case studies and project outcomes." />
-        <meta name="keywords" content="portfolio, projects, UI UX design, branding, web design, case studies, creative work" />
-        <link rel="canonical" href="https://abconnecttech.com/projects" />
-        
-        <meta property="og:title" content="Projects - Emeku Abel Portfolio" />
-        <meta property="og:description" content="Explore creative projects including branding, UI/UX design, web design, and digital illustrations." />
-        <meta property="og:url" content="https://abconnecttech.com/projects" />
-        
-        <meta name="twitter:title" content="Projects - Emeku Abel Portfolio" />
-        <meta name="twitter:description" content="Explore creative projects including branding, UI/UX design, web design, and digital illustrations." />
-      </Helmet>
+      <SEO
+        title="Projects - Creative Portfolio | UI/UX Designer & Brand Specialist"
+        description="Explore my portfolio of creative projects including branding, UI/UX design, web design, and digital illustrations. See detailed case studies and project outcomes."
+        keywords="portfolio, projects, UI UX design, branding, web design, case studies, creative work"
+        url="https://abconnecttech.com/projects"
+        structuredData={generateBreadcrumbSchema([
+          { name: 'Home', url: 'https://abconnecttech.com/' },
+          { name: 'Projects', url: 'https://abconnecttech.com/projects' },
+        ])}
+      />
       
       <div className="min-h-screen bg-background">
         <Navigation />

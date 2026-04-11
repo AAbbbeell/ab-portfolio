@@ -15,6 +15,10 @@ export interface SEOConfig {
   modifiedTime?: string;
 }
 
+export const SITE_URL = 'https://abconnecttech.com';
+export const SITE_NAME = 'Emeku Abel Portfolio';
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+
 /**
  * Generate structured data for a portfolio project
  */
@@ -42,6 +46,39 @@ export const generateProjectSchema = (project: {
 };
 
 /**
+ * Generate structured data for the services offered on the portfolio site
+ */
+export const generateProfessionalServiceSchema = () => {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: 'Emeku Abel Design Services',
+    description: 'Professional graphic design services including brand identity, UI/UX design, and digital illustrations',
+    provider: {
+      '@type': 'Person',
+      name: 'Emeku Abel',
+    },
+    areaServed: 'Worldwide',
+    serviceType: ['Graphic Design', 'Brand Identity', 'UI/UX Design', 'Digital Illustration', 'Web Design'],
+    url: SITE_URL,
+  };
+};
+
+/**
+ * Generate structured data for the website itself
+ */
+export const generateWebsiteSchema = () => {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: 'Creative graphic design portfolio showcasing branding, UI/UX design, and digital illustration work',
+    inLanguage: 'en',
+  };
+};
+
+/**
  * Generate Person schema for the portfolio owner
  */
 export const generatePersonSchema = () => {
@@ -51,7 +88,7 @@ export const generatePersonSchema = () => {
     name: 'Emeku Abel',
     jobTitle: 'Creative Graphic Designer',
     description: 'Creative graphic designer specializing in brand identity, UI/UX design, and digital illustrations',
-    url: 'https://abconnecttech.com',
+    url: SITE_URL,
     sameAs: [
       'https://www.linkedin.com/in/emeku-abel',
       'https://x.com/abconnect__?s=21',
@@ -87,8 +124,8 @@ export const generateBreadcrumbSchema = (items: Array<{ name: string; url: strin
  * Generate default meta tags for a page
  */
 export const generateMetaTags = (config: SEOConfig) => {
-  const baseUrl = 'https://abconnecttech.com';
-  const defaultImage = `${baseUrl}/og-image.jpg`;
+  const baseUrl = SITE_URL;
+  const defaultImage = DEFAULT_OG_IMAGE;
   
   return {
     title: config.title,
