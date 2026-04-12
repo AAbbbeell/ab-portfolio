@@ -1,4 +1,3 @@
-import { Lightbulb, Palette, Code2, Rocket } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const Process = () => {
@@ -7,32 +6,24 @@ const Process = () => {
 
   const steps = [
     {
-      icon: Lightbulb,
       number: '01',
       title: 'Discovery & Research',
-      description: 'We start by understanding your goals, target audience, and project requirements through in-depth discussions and research.',
-      color: 'from-yellow-500 to-orange-500'
+      description: 'We start by understanding your goals, target audience, and project requirements through in-depth discussions and research.'
     },
     {
-      icon: Palette,
       number: '02',
       title: 'Design & Concept',
-      description: 'Creating initial concepts and designs that align with your brand vision. We iterate based on your feedback to perfect the design.',
-      color: 'from-purple-500 to-pink-500'
+      description: 'Creating initial concepts and designs that align with your brand vision. We iterate based on your feedback to perfect the design.'
     },
     {
-      icon: Code2,
       number: '03',
       title: 'Development & Build',
-      description: 'Transforming approved designs into functional, high-quality products using modern technologies and best practices.',
-      color: 'from-blue-500 to-cyan-500'
+      description: 'Transforming approved designs into functional, high-quality products using modern technologies and best practices.'
     },
     {
-      icon: Rocket,
       number: '04',
       title: 'Launch & Support',
-      description: 'Delivering the final product and providing ongoing support to ensure everything runs smoothly and meets your expectations.',
-      color: 'from-green-500 to-emerald-500'
+      description: 'Delivering the final product and providing ongoing support to ensure everything runs smoothly and meets your expectations.'
     }
   ];
 
@@ -72,17 +63,8 @@ const Process = () => {
                 {/* Card */}
                 <div className="relative bg-card border border-border rounded-2xl p-6 hover:shadow-xl transition-all duration-500 hover:-translate-y-2 h-full">
                   {/* Number badge */}
-                  <div className={`absolute -top-4 -right-4 w-12 h-12 rounded-xl bg-gradient-to-br ${step.color} flex items-center justify-center shadow-lg`}>
-                    <span className="text-white font-bold text-sm">{step.number}</span>
-                  </div>
-
-                  {/* Icon */}
-                  <div className="mb-6">
-                    <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br ${step.color} p-0.5`}>
-                      <div className="w-full h-full bg-card rounded-2xl flex items-center justify-center">
-                        <step.icon className="h-8 w-8 text-foreground" strokeWidth={1.5} />
-                      </div>
-                    </div>
+                  <div className="absolute -top-4 -right-4 w-12 h-12 rounded-xl bg-primary flex items-center justify-center shadow-lg">
+                    <span className="text-primary-foreground font-bold text-sm">{step.number}</span>
                   </div>
 
                   {/* Content */}
@@ -103,7 +85,7 @@ const Process = () => {
           <div className="flex items-center gap-2">
             {steps.map((step, index) => (
               <div key={index} className="flex items-center">
-                <div className={`w-3 h-3 rounded-full bg-gradient-to-br ${step.color}`}></div>
+                <div className="w-3 h-3 rounded-full bg-primary"></div>
                 {index < steps.length - 1 && (
                   <div className="w-8 h-0.5 bg-primary/30"></div>
                 )}

@@ -21,14 +21,6 @@ const FAQ = () => {
       answer: "Project timelines vary depending on scope and complexity. A simple logo design might take 1-2 weeks, while a complete brand identity or website could take 4-8 weeks. During our initial consultation, I'll provide a detailed timeline specific to your project requirements."
     },
     {
-      question: "What do you need to get started?",
-      answer: "To begin, I'll need a clear understanding of your project goals, target audience, any existing brand guidelines or preferences, reference materials or inspiration, and your timeline and budget. We'll discuss all of this during our initial discovery call."
-    },
-    {
-      question: "Do you offer revisions?",
-      answer: "Yes! Each project package includes a set number of revision rounds. This ensures we refine the design until it perfectly matches your vision. Additional revisions beyond the package can be arranged if needed."
-    },
-    {
       question: "What are your payment terms?",
       answer: "I typically require a 50% deposit to begin work, with the remaining 50% due upon project completion. For larger projects, we can arrange milestone-based payments. All payment terms will be clearly outlined in the project contract."
     },
