@@ -49,6 +49,34 @@
     <meta name="twitter:creator" content="@abconnect__" />
     <meta name="twitter:site" content="@abconnect__" />
 
+    <script>
+      (function () {
+        var origin = window.location.origin || 'https://abconnecttech.com';
+        var pathname = window.location.pathname || '/';
+
+        if (pathname.length > 1 && pathname.endsWith('/')) {
+          pathname = pathname.replace(/\/+$/, '');
+        }
+
+        var canonicalUrl = origin + pathname;
+
+        var canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) {
+          canonical.setAttribute('href', canonicalUrl);
+        }
+
+        var ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogUrl) {
+          ogUrl.setAttribute('content', canonicalUrl);
+        }
+
+        var twitterUrl = document.querySelector('meta[name="twitter:url"]');
+        if (twitterUrl) {
+          twitterUrl.setAttribute('content', canonicalUrl);
+        }
+      })();
+    </script>
+
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {

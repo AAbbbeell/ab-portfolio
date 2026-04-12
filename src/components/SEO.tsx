@@ -28,7 +28,24 @@ export const SEO = ({
   noindex = false,
   children,
 }: SEOProps) => {
-  const fullUrl = url || SITE_URL;
+  const normalizeUrl = (inputUrl: string): string => {
+    try {
+      const parsed = new URL(inputUrl, SITE_URL);
+
+      parsed.hash = '';
+      parsed.search = '';
+
+      if (parsed.pathname !== '/' && parsed.pathname.endsWith('/')) {
+        parsed.pathname = parsed.pathname.replace(/\/+$/, '');
+      }
+
+      return parsed.toString();
+    } catch {
+      return SITE_URL;
+    }
+  };
+
+  const fullUrl = normalizeUrl(url || SITE_URL);
   const metaImage = image || DEFAULT_OG_IMAGE;
   const imageAlt = `${SITE_NAME} preview image`;
   const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
