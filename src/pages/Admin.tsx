@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { usePortfolioItems } from '@/hooks/usePortfolio';
+import { useAuth } from '@/hooks/useAuth';
 import { createPortfolioItem, updatePortfolioItem, deletePortfolioItem } from '@/services/portfolioService';
 import { PortfolioItem, categories } from '@/data/portfolioData';
 import Navigation from '@/components/Navigation';
@@ -14,7 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { ImageUpload, MultiImageUpload } from '@/components/ui/image-upload';
-import { Plus, Edit2, Trash2, Loader2, Save, X, AlertCircle } from 'lucide-react';
+import { Plus, Edit2, Trash2, Loader2, Save, X, AlertCircle, LogOut } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useQueryClient } from '@tanstack/react-query';
 import SEO from '@/components/SEO';
@@ -64,13 +66,32 @@ const emptyForm: FormData = {
 };
 
 const Admin = () => {
+  const navigate = useNavigate();
   const { data: portfolioItems, isLoading } = usePortfolioItems();
+  const { user, signOut } = useAuth();
   const queryClient = useQueryClient();
   const { toast } = useToast();
   
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const handleLogout = async () => {
+    try {
+      await signOut();
+      toast({
+        title: 'Logged out',
+        description: 'You have been logged out successfully',
+      });
+      navigate('/login');
+    } catch (error) {
+      toast({
+        title: 'Error',
+        description: 'Failed to logout',
+        variant: 'destructive',
+      });
+    }
+  };
   
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<PortfolioItem | null>(null);
@@ -223,19 +244,22 @@ const Admin = () => {
         <Navigation />
       
       <main className="pt-32 pb-20">
-        <div className="container mx-auto px-6"><div className="flex justify-between items-center mb-8">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div>
               <h1 className="text-4xl font-bold mb-2">Portfolio Admin</h1>
               <p className="text-muted-foreground">Manage your portfolio items</p>
+              {user && <p className="text-sm text-muted-foreground mt-2">Logged in as: <span className="font-medium text-foreground">{user.email}</span></p>}
             </div>
             
-            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-              <DialogTrigger asChild>
-                <Button onClick={handleAdd} size="lg">
-                  <Plus className="mr-2 h-5 w-5" />
-                  Add New Project
-                </Button>
-              </DialogTrigger>
+            <div className="flex gap-3 w-full md:w-auto">
+              <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button onClick={handleAdd} size="lg">
+                    <Plus className="mr-2 h-5 w-5" />
+                    Add New Project
+                  </Button>
+                </DialogTrigger>
               
               <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
@@ -492,6 +516,17 @@ const Admin = () => {
                 </DialogFooter>
               </DialogContent>
             </Dialog>
+            
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              size="lg"
+              className="gap-2"
+            >
+              <LogOut className="h-5 w-5" />
+              Logout
+            </Button>
+            </div>
           </div>
 
           {isLoading ? (
