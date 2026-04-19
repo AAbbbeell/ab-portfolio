@@ -6,7 +6,6 @@ Quick reference for SEO setup before deployment.
 
 ### 1. Replace Domain URLs
 Search and replace `https://your-domain.com` with your actual domain in:
-- [ ] `index.html`
 - [ ] `public/sitemap.xml`
 - [ ] `public/robots.txt`
 - [ ] `src/pages/Index.tsx`
@@ -15,7 +14,7 @@ Search and replace `https://your-domain.com` with your actual domain in:
 - [ ] `src/components/SEO.tsx`
 
 ### 2. Update Social Media Links
-In `index.html` and `src/lib/seo.ts`, replace:
+In `src/lib/seo.ts`, replace:
 - [ ] LinkedIn URL
 - [ ] Twitter/X handle and URL
 - [ ] Behance URL

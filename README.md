@@ -76,7 +76,6 @@ ab-portfolio/
 ├── public/              # Static assets
 │   ├── robots.txt      # SEO robots file
 │   ├── sitemap.xml     # SEO sitemap
-│   ├── _redirects      # Netlify redirects
 │   └── images/         # Image assets
 ├── src/
 │   ├── components/      # React components
@@ -152,7 +151,6 @@ The project can be deployed to platforms that support Next.js:
 - Edge network optimization
 
 ### Other Platforms
-- Netlify
 - Cloudflare Pages
 - Railway
 

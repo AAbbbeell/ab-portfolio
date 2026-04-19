@@ -8,7 +8,6 @@ This document provides instructions for configuring SEO settings across your por
 
 Use your current domain `https://abconnecttech.com` in the following files:
 
-- [ ] `index.html` - Update canonical URLs, Open Graph URLs, and structured data
 - [ ] `public/sitemap.xml` - Update all URL locations
 - [ ] `public/robots.txt` - Update sitemap URL
 - [ ] `src/pages/Index.tsx` - Update canonical and Open Graph URLs
@@ -20,7 +19,6 @@ Use your current domain `https://abconnecttech.com` in the following files:
 
 Update your social media profiles in:
 
-- [ ] `index.html` - Update `sameAs` array in structured data
 - [ ] `src/lib/seo.ts` - Update `generatePersonSchema()` function
 
 Current placeholders to replace:
