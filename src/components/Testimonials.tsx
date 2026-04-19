@@ -14,13 +14,13 @@ const Testimonials = () => {
       text: "For his active participation as VOLUNTEER with the Center for Adolescent Girls Health Organization from Sep 2023 to Nov 2023, demonstrating invaluable dedication and support. We express our sincere gratitude for his commitment.",
     },
     {
-      name: "Kidest Habtamu",
-      role: "Manager at Habtamu Coffee",
+      name: "Babatunde Segun",
+      role: "Manager at Tech Solutions Inc.",
       rating: 5,
       text: "I get a good impression, I carry out my project with all the possible quality and attention and support 24 hours a day.",
     },
     {
-      name: "Sarah Johnson",
+      name: "Grace Ayele",
       role: "Creative Director at Design Studio",
       rating: 5,
       text: "Exceptional work! The attention to detail and creative approach exceeded our expectations. Highly recommended for any design project.",
