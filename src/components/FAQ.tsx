@@ -5,9 +5,13 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { HelpCircle } from "lucide-react";
+import Link from 'next/link';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { useRouter } from 'next/router';
 
 const FAQ = () => {
+  const router = useRouter();
+  const isHomePage = router.pathname === '/';
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
   const { ref: accordionRef, isVisible: accordionVisible } = useScrollReveal({ threshold: 0.1 });
 
@@ -37,6 +41,7 @@ const FAQ = () => {
       answer: "I combine strategic thinking with creative excellence, ensuring designs not only look beautiful but also achieve your business objectives. With over 5 years of experience and 150+ completed projects, I bring a proven track record of delivering results that exceed client expectations."
     }
   ];
+  const visibleFaqs = isHomePage ? faqs.slice(0, 3) : faqs;
 
   return (
     <section className="py-20 bg-background relative overflow-hidden">
@@ -56,7 +61,7 @@ const FAQ = () => {
 
         <div ref={accordionRef} className={`max-w-3xl mx-auto scroll-reveal ${accordionVisible ? 'is-visible' : ''}`}>
           <Accordion type="single" collapsible className="w-full space-y-4">
-            {faqs.map((faq, index) => (
+            {visibleFaqs.map((faq, index) => (
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
@@ -77,28 +82,80 @@ const FAQ = () => {
 
         {/* CTA at the bottom */}
         <div className="mt-16 text-center">
-          <p className="text-lg text-muted-foreground mb-6">
-            Still have questions?
-          </p>
-          <button
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="px-8 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors duration-300 font-semibold inline-flex items-center gap-2"
-          >
-            <span>Get in Touch</span>
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-              />
-            </svg>
-          </button>
+          {isHomePage ? (
+            <div className="flex flex-col items-center gap-4">
+              <p className="text-lg text-muted-foreground">
+                Want the full FAQ list?
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  href="/faq"
+                  className="px-8 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors duration-300 font-semibold inline-flex items-center justify-center gap-2"
+                >
+                  View All FAQs
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </Link>
+                <button
+                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="px-8 py-3 border border-border text-foreground rounded-lg hover:bg-accent transition-colors duration-300 font-semibold inline-flex items-center gap-2 justify-center"
+                >
+                  <span>Get in Touch</span>
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
+              <p className="text-lg text-muted-foreground mb-6">
+                Still have questions?
+              </p>
+              <button
+                onClick={() => {
+                  void router.push('/contact');
+                }}
+                className="px-8 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors duration-300 font-semibold inline-flex items-center gap-2"
+              >
+                <span>Get in Touch</span>
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  />
+                </svg>
+              </button>
+            </>
+          )}
         </div>
       </div>
     </section>

@@ -5,10 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "next build && next start",
     "clean": "node --eval \"const fs=require('node:fs'); fs.rmSync('.next', { recursive: true, force: true });\"",
     "lint": "eslint .",
-    "preview": "next start"
+    "preview": "next build && next start"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

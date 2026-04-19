@@ -73,7 +73,7 @@ const Navigation = () => {
           >
             {isHomePage ? (
               <>
-                {['Home', 'About', 'Work', 'Contact'].map((item) => (
+                {['Home', 'Work'].map((item) => (
                   <button
                     key={item}
                     onClick={() => scrollToSection(item.toLowerCase())}
@@ -86,6 +86,50 @@ const Navigation = () => {
                     {item}
                   </button>
                 ))}
+                <Link
+                  href="/about"
+                  className={`${navChipBase} ${
+                    router.pathname === '/about'
+                      ? 'bg-primary/15 border border-primary/30 text-primary'
+                      : isHeroState
+                        ? 'text-white/90 hover:text-white hover:bg-white/20'
+                        : 'text-foreground/80 hover:text-foreground hover:bg-accent'
+                  }`}
+                >
+                  About
+                </Link>
+                <Link
+                  href="/services"
+                  className={`${navChipBase} ${
+                    router.pathname === '/services'
+                      ? 'bg-primary/15 border border-primary/30 text-primary'
+                      : 'text-foreground/80 hover:text-foreground hover:bg-accent'
+                  }`}
+                >
+                  Services
+                </Link>
+                <Link
+                  href="/faq"
+                  className={`${navChipBase} ${
+                    router.pathname === '/faq'
+                      ? 'bg-primary/15 border border-primary/30 text-primary'
+                      : 'text-foreground/80 hover:text-foreground hover:bg-accent'
+                  }`}
+                >
+                  FAQ
+                </Link>
+                <Link
+                  href="/contact"
+                  className={`${navChipBase} ${
+                    router.pathname === '/contact'
+                      ? 'bg-primary/15 border border-primary/30 text-primary'
+                      : isHeroState
+                        ? 'text-white/90 hover:text-white hover:bg-white/20'
+                        : 'text-foreground/80 hover:text-foreground hover:bg-accent'
+                  }`}
+                >
+                  Contact
+                </Link>
                 <Link
                   href="/projects"
                   className={`${navChipBase} ${
@@ -115,12 +159,46 @@ const Navigation = () => {
                 >
                   Projects
                 </Link>
-                <button
-                  onClick={() => scrollToSection('contact')}
-                  className={`${navChipBase} text-foreground/80 hover:text-foreground hover:bg-accent`}
+                <Link
+                  href="/about"
+                  className={`${navChipBase} ${
+                    router.pathname === '/about'
+                      ? 'bg-primary/15 border border-primary/30 text-primary'
+                      : 'text-foreground/80 hover:text-foreground hover:bg-accent'
+                  }`}
+                >
+                  About
+                </Link>
+                <Link
+                  href="/services"
+                  className={`${navChipBase} ${
+                    router.pathname === '/services'
+                      ? 'bg-primary/15 border border-primary/30 text-primary'
+                      : 'text-foreground/80 hover:text-foreground hover:bg-accent'
+                  }`}
+                >
+                  Services
+                </Link>
+                <Link
+                  href="/faq"
+                  className={`${navChipBase} ${
+                    router.pathname === '/faq'
+                      ? 'bg-primary/15 border border-primary/30 text-primary'
+                      : 'text-foreground/80 hover:text-foreground hover:bg-accent'
+                  }`}
+                >
+                  FAQ
+                </Link>
+                <Link
+                  href="/contact"
+                  className={`${navChipBase} ${
+                    router.pathname === '/contact'
+                      ? 'bg-primary/15 border border-primary/30 text-primary'
+                      : 'text-foreground/80 hover:text-foreground hover:bg-accent'
+                  }`}
                 >
                   Contact
-                </button>
+                </Link>
               </>
             )}
             <div

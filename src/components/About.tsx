@@ -1,7 +1,10 @@
 import { ArrowRight, Award, Compass, Heart, Sparkles } from "lucide-react";
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { useRouter } from 'next/router';
 
 const About = () => {
+  const router = useRouter();
+  const isHomePage = router.pathname === '/';
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
   const { ref: contentRef, isVisible: contentVisible } = useScrollReveal({ threshold: 0.1 });
 
@@ -115,7 +118,14 @@ const About = () => {
               </div>
 
               <button
-                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => {
+                  if (isHomePage) {
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                    return;
+                  }
+
+                  void router.push('/contact');
+                }}
                 className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
               >
                 Let&apos;s Work Together

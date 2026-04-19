@@ -1,7 +1,10 @@
 import { Palette, MonitorSmartphone, Code, Megaphone, Video, Package, ArrowUpRight, Sparkles } from 'lucide-react';
+import { useRouter } from 'next/router';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const Services = () => {
+  const router = useRouter();
+  const isHomePage = router.pathname === '/';
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
   const { ref: gridRef, isVisible: gridVisible } = useScrollReveal({ threshold: 0.1 });
 
@@ -128,7 +131,14 @@ const Services = () => {
           <div className="inline-flex flex-col items-center gap-4 p-8 rounded-3xl border border-border/50 bg-card/50 backdrop-blur-sm">
             <p className="text-muted-foreground text-lg">Have a project in mind?</p>
             <button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => {
+                if (isHomePage) {
+                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                  return;
+                }
+
+                void router.push('/contact');
+              }}
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-all duration-300 font-semibold group shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30"
             >
               Let's Work Together
