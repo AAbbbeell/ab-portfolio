@@ -10,7 +10,7 @@ export default function PortfolioApp({ Component, pageProps }: AppProps) {
       <Script
         async
         strategy="afterInteractive"
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4607188009357406"
         crossOrigin="anonymous"
       />
       <AppProviders>
