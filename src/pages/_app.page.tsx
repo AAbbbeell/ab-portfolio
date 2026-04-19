@@ -2,11 +2,20 @@ import type { AppProps } from "next/app";
 import AppProviders from "@/components/AppProviders";
 import "@/index.css";
 import "@/animations.css";
+import Script from "next/script";
 
 export default function PortfolioApp({ Component, pageProps }: AppProps) {
   return (
-    <AppProviders>
-      <Component {...pageProps} />
-    </AppProviders>
+    <>
+      <Script
+        async
+        strategy="afterInteractive"
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+        crossOrigin="anonymous"
+      />
+      <AppProviders>
+        <Component {...pageProps} />
+      </AppProviders>
+    </>
   );
 }
