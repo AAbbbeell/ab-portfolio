@@ -6,7 +6,7 @@ A modern, responsive portfolio website showcasing creative graphic design work, 
 
 - 🎨 Modern, responsive design with dark/light theme support
 - 📱 Fully responsive across all devices
-- ⚡ Fast and optimized with Vite
+- ⚡ Fast and optimized with Next.js
 - 🎭 Smooth animations and transitions
 - 📊 Admin panel for portfolio management
 - 🖼️ Dynamic project gallery
@@ -19,12 +19,12 @@ A modern, responsive portfolio website showcasing creative graphic design work, 
 - **Frontend**: React 18, TypeScript
 - **Styling**: Tailwind CSS, Framer Motion
 - **UI Components**: Radix UI, shadcn/ui
-- **Build Tool**: Vite
+- **Framework**: Next.js (Pages Router)
 - **Backend**: Supabase
-- **Routing**: React Router v6
+- **Routing**: Next.js Pages Router
 - **Forms**: React Hook Form, Zod validation
 - **State Management**: TanStack Query
-- **SEO**: React Helmet Async, Structured Data (JSON-LD)
+- **SEO**: Next Head integration, Structured Data (JSON-LD)
 
 ## 📦 Getting Started
 
@@ -59,13 +59,13 @@ npm run dev
 bun dev
 ```
 
-5. Open your browser and navigate to `http://localhost:8080`
+5. Open your browser and navigate to `http://localhost:3000`
 
 ## 📜 Available Scripts
 
 - `npm run dev` - Start development server
 - `npm run build` - Build for production
-- `npm run build:dev` - Build in development mode
+- `npm run start` - Start production server
 - `npm run preview` - Preview production build
 - `npm run lint` - Run ESLint
 
@@ -124,7 +124,7 @@ This portfolio is fully optimized for search engines with:
 ### SEO Configuration
 
 Before deploying, update your domain URLs in:
-- `index.html` - Base meta tags and structured data
+- `src/components/SEO.tsx` - Base meta tags and structured data
 - `public/sitemap.xml` - Sitemap URLs
 - `public/robots.txt` - Sitemap reference
 - All page components - Canonical URLs
@@ -144,12 +144,7 @@ Refer to `ADMIN_GUIDE.md` for detailed admin instructions.
 
 ## 🚀 Deployment
 
-The project can be deployed to any static hosting service:
-
-### Netlify
-- Includes `_redirects` file for SPA routing
-- Automatic HTTPS and CDN
-- Built-in form handling
+The project can be deployed to platforms that support Next.js:
 
 ### Vercel
 - Includes `vercel.json` configuration
@@ -157,16 +152,16 @@ The project can be deployed to any static hosting service:
 - Edge network optimization
 
 ### Other Platforms
-- GitHub Pages
+- Netlify
 - Cloudflare Pages
-- Firebase Hosting
+- Railway
 
 Build the project first:
 ```sh
 npm run build
 ```
 
-The build output will be in the `dist/` directory.
+The build output will be in the `.next/` directory.
 
 ## 📊 Performance
 

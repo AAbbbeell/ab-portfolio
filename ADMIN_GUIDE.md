@@ -125,18 +125,18 @@ Example protection (to be implemented):
 // In Admin.tsx
 import { supabase } from '@/integrations/supabase/client';
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/router';
 
 // Add this at the top of Admin component:
-const navigate = useNavigate();
+const router = useRouter();
 
 useEffect(() => {
   supabase.auth.getSession().then(({ data: { session } }) => {
     if (!session) {
-      navigate('/login');
+      router.push('/login');
     }
   });
-}, []);
+}, [router]);
 ```
 
 ## Database Schema

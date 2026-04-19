@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet-async';
+import Head from 'next/head';
 import {
   DEFAULT_OG_IMAGE,
   SITE_NAME,
@@ -14,7 +14,7 @@ interface SEOProps extends SEOConfig {
 
 /**
  * SEO Component
- * A reusable wrapper around React Helmet for consistent SEO meta tags
+ * A reusable wrapper around Next Head for consistent SEO meta tags
  */
 export const SEO = ({
   title,
@@ -51,7 +51,7 @@ export const SEO = ({
   const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
   return (
-    <Helmet>
+    <Head>
       {/* Primary Meta Tags */}
       <title>{title}</title>
       <meta name="title" content={title} />
@@ -95,7 +95,7 @@ export const SEO = ({
 
       {/* Additional custom meta tags */}
       {children}
-    </Helmet>
+    </Head>
   );
 };
 

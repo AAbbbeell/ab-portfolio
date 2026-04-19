@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { portfolioItems } from "@/data/portfolioData";
 import { usePortfolioItems } from "@/hooks/usePortfolio";
@@ -79,7 +79,7 @@ const PortfolioPreview = () => {
           className="text-center"
         >
           <Button size="lg" asChild className="px-8 py-3 text-lg">
-            <Link to="/projects">
+            <Link href="/projects">
               View All Projects
               <span className="ml-2 text-sm opacity-90">
                 ({portfolioData.length} total)

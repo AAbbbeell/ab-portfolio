@@ -107,8 +107,8 @@ Your app automatically:
 Ensure these are set in your `.env` file:
 
 ```
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=your_anon_key
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_anon_key
 ```
 
 Get these from Supabase:
@@ -135,7 +135,7 @@ Get these from Supabase:
 
 **Solution**:
 - Check browser console for errors (F12)
-- Verify Supabase `VITE_SUPABASE_PUBLISHABLE_KEY` is correct
+- Verify Supabase `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` is correct
 - Confirm user is created in Supabase
 - Check RLS policies allow authenticated users
 

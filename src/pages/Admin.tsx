@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/router';
 import { usePortfolioItems } from '@/hooks/usePortfolio';
 import { useAuth } from '@/hooks/useAuth';
 import { createPortfolioItem, updatePortfolioItem, deletePortfolioItem } from '@/services/portfolioService';
@@ -66,7 +66,7 @@ const emptyForm: FormData = {
 };
 
 const Admin = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { data: portfolioItems, isLoading } = usePortfolioItems();
   const { user, signOut } = useAuth();
   const queryClient = useQueryClient();
@@ -83,7 +83,7 @@ const Admin = () => {
         title: 'Logged out',
         description: 'You have been logged out successfully',
       });
-      navigate('/login');
+      await router.push('/login');
     } catch (error) {
       toast({
         title: 'Error',

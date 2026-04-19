@@ -1,6 +1,28 @@
-// @ts-nocheck
 import { supabase } from '@/integrations/supabase/client';
 import { PortfolioItem } from '@/data/portfolioData';
+
+type QueryResponse = {
+  data: unknown;
+  error: Error | null;
+};
+
+type QueryBuilder = {
+  select: (columns?: string) => QueryBuilder;
+  eq: (column: string, value: unknown) => QueryBuilder;
+  order: (column: string, options: { ascending: boolean }) => QueryBuilder;
+  insert: (values: unknown[]) => QueryBuilder;
+  update: (values: unknown) => QueryBuilder;
+  delete: () => QueryBuilder;
+  single: () => Promise<QueryResponse>;
+  then: <TResult1 = QueryResponse, TResult2 = never>(
+    onfulfilled?: ((value: QueryResponse) => TResult1 | PromiseLike<TResult1>) | null,
+    onrejected?: ((reason: unknown) => TResult2 | PromiseLike<TResult2>) | null,
+  ) => Promise<TResult1 | TResult2>;
+};
+
+const db = supabase as unknown as {
+  from: (table: string) => QueryBuilder;
+};
 
 export interface DatabasePortfolioItem {
   id: number;
@@ -57,7 +79,7 @@ const transformToPortfolioItem = (item: DatabasePortfolioItem): PortfolioItem =>
 
 // Fetch all published portfolio items
 export const getPortfolioItems = async (): Promise<PortfolioItem[]> => {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('portfolio_items')
     .select('*')
     .eq('published', true)
@@ -68,12 +90,12 @@ export const getPortfolioItems = async (): Promise<PortfolioItem[]> => {
     throw error;
   }
 
-  return (data || []).map(transformToPortfolioItem);
+  return ((data as DatabasePortfolioItem[] | null) || []).map(transformToPortfolioItem);
 };
 
 // Fetch single portfolio item by ID
 export const getPortfolioItemById = async (id: number): Promise<PortfolioItem | null> => {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('portfolio_items')
     .select('*')
     .eq('id', id)
@@ -85,12 +107,12 @@ export const getPortfolioItemById = async (id: number): Promise<PortfolioItem | 
     return null;
   }
 
-  return data ? transformToPortfolioItem(data) : null;
+  return data ? transformToPortfolioItem(data as DatabasePortfolioItem) : null;
 };
 
 // Fetch portfolio items by category
 export const getPortfolioItemsByCategory = async (category: string): Promise<PortfolioItem[]> => {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('portfolio_items')
     .select('*')
     .eq('category', category)
@@ -102,12 +124,12 @@ export const getPortfolioItemsByCategory = async (category: string): Promise<Por
     throw error;
   }
 
-  return (data || []).map(transformToPortfolioItem);
+  return ((data as DatabasePortfolioItem[] | null) || []).map(transformToPortfolioItem);
 };
 
 // Create new portfolio item (requires authentication)
 export const createPortfolioItem = async (item: Omit<DatabasePortfolioItem, 'id' | 'created_at' | 'updated_at'>) => {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('portfolio_items')
     .insert([item])
     .select()
@@ -118,12 +140,12 @@ export const createPortfolioItem = async (item: Omit<DatabasePortfolioItem, 'id'
     throw error;
   }
 
-  return data ? transformToPortfolioItem(data) : null;
+  return data ? transformToPortfolioItem(data as DatabasePortfolioItem) : null;
 };
 
 // Update portfolio item (requires authentication)
 export const updatePortfolioItem = async (id: number, updates: Partial<DatabasePortfolioItem>) => {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('portfolio_items')
     .update(updates)
     .eq('id', id)
@@ -135,12 +157,12 @@ export const updatePortfolioItem = async (id: number, updates: Partial<DatabaseP
     throw error;
   }
 
-  return data ? transformToPortfolioItem(data) : null;
+  return data ? transformToPortfolioItem(data as DatabasePortfolioItem) : null;
 };
 
 // Delete portfolio item (requires authentication)
 export const deletePortfolioItem = async (id: number) => {
-  const { error } = await supabase
+  const { error } = await db
     .from('portfolio_items')
     .delete()
     .eq('id', id);

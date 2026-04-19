@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useRouter } from 'next/router';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,8 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import SEO from '@/components/SEO';
 
 const Login = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const router = useRouter();
   const { signIn, user, loading: authLoading } = useAuth();
   const { toast } = useToast();
 
@@ -24,10 +23,10 @@ const Login = () => {
   // Redirect if already authenticated
   useEffect(() => {
     if (user && !authLoading) {
-      const from = location.state?.from?.pathname || '/admin';
-      navigate(from);
+      const from = typeof router.query.from === 'string' ? router.query.from : '/admin';
+      router.replace(from);
     }
-  }, [user, authLoading, navigate, location]);
+  }, [user, authLoading, router]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -55,8 +54,8 @@ const Login = () => {
         description: 'Logged in successfully',
       });
       // Redirect to admin or intended page
-      const from = location.state?.from?.pathname || '/admin';
-      navigate(from);
+      const from = typeof router.query.from === 'string' ? router.query.from : '/admin';
+      await router.push(from);
     }
 
     setIsLoading(false);

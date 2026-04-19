@@ -1,1 +1,1 @@
-/// <reference types="vite/client" />
+// Legacy Vite env declarations removed after Next.js migration.

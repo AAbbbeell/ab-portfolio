@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { ThemeToggle } from './ThemeToggle';
 
 const Navigation = () => {
   const [hasPassedHero, setHasPassedHero] = useState(false);
-  const location = useLocation();
-  const isHomePage = location.pathname === '/';
+  const router = useRouter();
+  const isHomePage = router.pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,7 +53,7 @@ const Navigation = () => {
           className="flex items-center justify-between px-3 py-2 transition-all duration-300"
         >
           <Link
-            to="/"
+            href="/"
             className={`relative inline-flex items-center rounded-xl px-4 py-2 transition-all duration-300 ${
               isHeroState
                 ? 'border border-white/35 bg-white/10 text-white hover:bg-white/20'
@@ -86,7 +87,7 @@ const Navigation = () => {
                   </button>
                 ))}
                 <Link
-                  to="/projects"
+                  href="/projects"
                   className={`${navChipBase} ${
                     isHeroState
                       ? 'bg-white/20 text-white border border-white/35 hover:bg-white/30'
@@ -99,15 +100,15 @@ const Navigation = () => {
             ) : (
               <>
                 <Link
-                  to="/"
+                  href="/"
                   className={`${navChipBase} text-foreground/80 hover:text-foreground hover:bg-accent`}
                 >
                   Home
                 </Link>
                 <Link
-                  to="/projects"
+                  href="/projects"
                   className={`${navChipBase} ${
-                    location.pathname === '/projects' 
+                    router.pathname === '/projects' 
                       ? 'bg-primary/15 border border-primary/30 text-primary' 
                       : 'text-foreground/80 hover:text-foreground hover:bg-accent'
                   }`}
