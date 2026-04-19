@@ -15,8 +15,10 @@ import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import SEO from "@/components/SEO";
 import {
+  generateOrganizationSchema,
   generatePersonSchema,
   generateProfessionalServiceSchema,
+  generateSiteNavigationSchema,
   generateWebsiteSchema,
 } from "@/lib/seo";
 
@@ -34,6 +36,8 @@ const Index = () => {
         url="https://abconnecttech.com/"
         structuredData={[
           generateWebsiteSchema(),
+          generateOrganizationSchema(),
+          generateSiteNavigationSchema(),
           generatePersonSchema(),
           generateProfessionalServiceSchema(),
         ]}

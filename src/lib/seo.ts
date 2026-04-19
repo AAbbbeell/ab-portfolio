@@ -79,6 +79,44 @@ export const generateWebsiteSchema = () => {
 };
 
 /**
+ * Generate Organization schema for stronger brand entity signals
+ */
+export const generateOrganizationSchema = () => {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'ABCONNECT',
+    url: SITE_URL,
+    founder: {
+      '@type': 'Person',
+      name: 'Emeku Abel',
+    },
+    sameAs: [
+      'https://www.linkedin.com/in/emeku-abel',
+      'https://x.com/abconnect__?s=21',
+    ],
+  };
+};
+
+/**
+ * Generate SiteNavigationElement schema for primary site sections
+ */
+export const generateSiteNavigationSchema = () => {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SiteNavigationElement',
+    name: ['Projects', 'About', 'Services', 'FAQ', 'Contact'],
+    url: [
+      `${SITE_URL}/projects`,
+      `${SITE_URL}/about`,
+      `${SITE_URL}/services`,
+      `${SITE_URL}/faq`,
+      `${SITE_URL}/contact`,
+    ],
+  };
+};
+
+/**
  * Generate Person schema for the portfolio owner
  */
 export const generatePersonSchema = () => {
