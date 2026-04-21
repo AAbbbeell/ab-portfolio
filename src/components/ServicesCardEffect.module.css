@@ -1,0 +1,284 @@
+.serviceFx {
+  --fx-card-shine-opacity: 0.1;
+  --fx-card-shine-gradient: conic-gradient(
+    from 205deg at 50% 50%,
+    rgba(16, 185, 129, 0) 0deg,
+    #10b981 25deg,
+    rgba(52, 211, 153, 0.18) 295deg,
+    rgba(16, 185, 129, 0) 360deg
+  );
+  --fx-card-line-color: rgba(255, 255, 255, 0.18);
+  --fx-card-tile-color: rgba(16, 185, 129, 0.08);
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+:global(html:not(.dark)) .serviceFx {
+  --fx-card-shine-opacity: 0.28;
+  --fx-card-line-color: rgba(24, 24, 27, 0.16);
+  --fx-card-tile-color: rgba(16, 185, 129, 0.08);
+  --fx-card-shine-gradient: conic-gradient(
+    from 225deg at 50% 50%,
+    rgba(16, 185, 129, 0) 0deg,
+    #10b981 25deg,
+    #edfaf6 285deg,
+    #ffffff 345deg,
+    rgba(16, 185, 129, 0) 360deg
+  );
+}
+
+.shine {
+  border-radius: inherit;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.shine::before {
+  content: "";
+  width: 150%;
+  padding-bottom: 150%;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  bottom: 55%;
+  filter: blur(35px);
+  opacity: var(--fx-card-shine-opacity);
+  transform: translateX(-50%);
+  background-image: var(--fx-card-shine-gradient);
+}
+
+.background {
+  border-radius: inherit;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  mask-image: radial-gradient(circle at 60% 5%, black 0%, black 15%, transparent 60%);
+  pointer-events: none;
+}
+
+.tiles {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.tile {
+  position: absolute;
+  background-color: var(--fx-card-tile-color);
+  animation-duration: 8s;
+  animation-iteration-count: infinite;
+  opacity: 0;
+}
+
+.tile4,
+.tile6,
+.tile10 {
+  animation-delay: -2s;
+}
+
+.tile3,
+.tile5,
+.tile8 {
+  animation-delay: -4s;
+}
+
+.tile2,
+.tile9 {
+  animation-delay: -6s;
+}
+
+.tile1 {
+  top: 0;
+  left: 0;
+  height: 10%;
+  width: 22.5%;
+}
+
+.tile2 {
+  top: 0;
+  left: 22.5%;
+  height: 10%;
+  width: 27.5%;
+}
+
+.tile3 {
+  top: 0;
+  left: 50%;
+  height: 10%;
+  width: 27.5%;
+}
+
+.tile4 {
+  top: 0;
+  left: 77.5%;
+  height: 10%;
+  width: 22.5%;
+}
+
+.tile5 {
+  top: 10%;
+  left: 0;
+  height: 22.5%;
+  width: 22.5%;
+}
+
+.tile6 {
+  top: 10%;
+  left: 22.5%;
+  height: 22.5%;
+  width: 27.5%;
+}
+
+.tile7 {
+  top: 10%;
+  left: 50%;
+  height: 22.5%;
+  width: 27.5%;
+}
+
+.tile8 {
+  top: 10%;
+  left: 77.5%;
+  height: 22.5%;
+  width: 22.5%;
+}
+
+.tile9 {
+  top: 32.5%;
+  left: 50%;
+  height: 22.5%;
+  width: 27.5%;
+}
+
+.tile10 {
+  top: 32.5%;
+  left: 77.5%;
+  height: 22.5%;
+  width: 22.5%;
+}
+
+@keyframes tilePulse {
+  0%,
+  12.5%,
+  100% {
+    opacity: 1;
+  }
+
+  25%,
+  82.5% {
+    opacity: 0;
+  }
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.line::before,
+.line::after {
+  content: "";
+  position: absolute;
+  background-color: var(--fx-card-line-color);
+  transition: transform 0.35s;
+}
+
+.line::before {
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.line::after {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+}
+
+.line1::before {
+  top: 10%;
+}
+
+.line1::after {
+  left: 22.5%;
+}
+
+.line1::before,
+.line1::after {
+  transition-delay: 0.3s;
+}
+
+.line2::before {
+  top: 32.5%;
+}
+
+.line2::after {
+  left: 50%;
+}
+
+.line2::before,
+.line2::after {
+  transition-delay: 0.15s;
+}
+
+.line3::before {
+  top: 55%;
+}
+
+.line3::after {
+  right: 22.5%;
+}
+
+.serviceFx:hover .shine {
+  opacity: 1;
+}
+
+.serviceFx:hover .tiles {
+  opacity: 1;
+  transition-delay: 0.25s;
+}
+
+.serviceFx:hover .tile {
+  animation-name: tilePulse;
+}
+
+.serviceFx:hover .line {
+  opacity: 1;
+  transition-duration: 0.15s;
+}
+
+.serviceFx:hover .line::before {
+  transform: scaleX(1);
+}
+
+.serviceFx:hover .line::after {
+  transform: scaleY(1);
+}
+
+.serviceFx:hover .line1::before,
+.serviceFx:hover .line1::after {
+  transition-delay: 0s;
+}
+
+.serviceFx:hover .line2::before,
+.serviceFx:hover .line2::after {
+  transition-delay: 0.15s;
+}
+
+.serviceFx:hover .line3::before,
+.serviceFx:hover .line3::after {
+  transition-delay: 0.3s;
+}

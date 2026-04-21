@@ -4,7 +4,6 @@ import Hero from "../components/Hero";
 import Statistics from "../components/Statistics";
 import About from "../components/About";
 import Services from "../components/Services";
-import FeatureCards from "../components/FeatureCards";
 import Skills from "../components/Skills";
 import PortfolioPreview from "../components/PortfolioPreview";
 import Process from "../components/Process";
@@ -50,7 +49,6 @@ const Index = () => {
         <Statistics />
         <About />
         <Services />
-        <FeatureCards />
         <Skills />
         <PortfolioPreview />
         <Process />

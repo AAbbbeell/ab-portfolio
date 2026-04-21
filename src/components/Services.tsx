@@ -1,6 +1,9 @@
-import { Palette, MonitorSmartphone, Code, Megaphone, Video, Package, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Palette, MonitorSmartphone, Code, Megaphone, Video, Package, ArrowUpRight } from 'lucide-react';
 import { useRouter } from 'next/router';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import styles from './ServicesCardEffect.module.css';
+
+const tiles = Array.from({ length: 10 }, (_, i) => i + 1);
 
 const Services = () => {
   const router = useRouter();
@@ -82,15 +85,29 @@ const Services = () => {
           {services.map((service, index) => (
             <div
               key={index}
-              className={`group relative rounded-3xl border border-border/50 bg-card/80 backdrop-blur-sm p-8 transition-all duration-500 hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-2 ${
+              className={`${styles.serviceFx} group relative rounded-3xl border border-border/50 bg-card/80 backdrop-blur-sm p-8 transition-all duration-500 hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-2 ${
                 index === 0 ? 'md:col-span-2 lg:col-span-1' : ''
               }`}
               style={{ animationDelay: `${index * 80}ms` }}
             >
               {/* Number watermark */}
-              <span className="absolute top-6 right-8 text-7xl font-black text-muted/30 group-hover:text-primary/10 transition-colors duration-500 select-none">
+              <span className="absolute top-6 right-8 z-20 text-7xl font-black text-muted/30 group-hover:text-primary/10 transition-colors duration-500 select-none">
                 {service.number}
               </span>
+
+              <div className={styles.shine} />
+
+              <div className={styles.background}>
+                <div className={styles.tiles}>
+                  {tiles.map((tile) => (
+                    <div key={tile} className={`${styles.tile} ${styles[`tile${tile}`]}`} />
+                  ))}
+                </div>
+
+                <div className={`${styles.line} ${styles.line1}`} />
+                <div className={`${styles.line} ${styles.line2}`} />
+                <div className={`${styles.line} ${styles.line3}`} />
+              </div>
 
               <div className="relative z-10">
                 {/* Icon */}
