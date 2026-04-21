@@ -1,0 +1,90 @@
+.btn {
+  --liquid-base: hsl(var(--primary));
+  --liquid-text: hsl(var(--primary-foreground));
+  --liquid-ink: hsl(var(--foreground));
+
+  position: relative;
+  z-index: 0;
+  border: 1px solid hsl(var(--primary) / 0.4);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--liquid-ink);
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.28s ease, color 0.28s ease, transform 0.22s ease;
+}
+
+.btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+.liquid::before,
+.liquid::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -165%;
+  transform: translateX(-50%);
+  border-radius: 40%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.liquid::before {
+  width: 180%;
+  height: 220%;
+  background: hsl(var(--primary) / 0.32);
+  animation: liquid-wave 5.6s linear infinite;
+}
+
+.liquid::after {
+  width: 195%;
+  height: 235%;
+  background: var(--liquid-base);
+  animation: liquid-wave 7.2s linear infinite reverse;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  color: var(--liquid-text);
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+
+.btn:hover::before,
+.btn:hover::after,
+.btn:focus-visible::before,
+.btn:focus-visible::after {
+  bottom: -80%;
+  transition: bottom 0.55s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+@keyframes liquid-wave {
+  0% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid::before,
+  .liquid::after,
+  .btn,
+  .btn:hover::before,
+  .btn:hover::after {
+    animation: none;
+    transition: none;
+  }
+}
