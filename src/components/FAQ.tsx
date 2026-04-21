@@ -54,7 +54,9 @@ const FAQ = () => {
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
             Frequently <span className="gradient-text">Asked</span> Questions
           </h2>
-          
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Everything you need to know about working with me
+          </p>
         </div>
 
         <div ref={accordionRef} className={`max-w-3xl mx-auto scroll-reveal ${accordionVisible ? 'is-visible' : ''}`}>
