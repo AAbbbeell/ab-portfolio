@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
-import { Award, Users, Briefcase } from 'lucide-react';
+// icons removed from achievements
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const Statistics = () => {
@@ -10,21 +10,18 @@ const Statistics = () => {
 
   const stats = [
     {
-      icon: Briefcase,
-      value: 150,
+      value: 100,
       suffix: '+',
       label: 'Projects Completed',
       color: 'text-purple-600'
     },
     {
-      icon: Users,
-      value: 120,
+      value: 70,
       suffix: '+',
       label: 'Happy Clients',
       color: 'text-blue-600'
     },
     {
-      icon: Award,
       value: 5,
       suffix: '+',
       label: 'Years Experience',
@@ -90,7 +87,6 @@ const Statistics = () => {
 
 interface StatCardProps {
   stat: {
-    icon: React.ElementType;
     value: number;
     suffix: string;
     label: string;
@@ -132,9 +128,7 @@ const StatCard = ({ stat, isVisible, delay }: StatCardProps) => {
       <div className="absolute inset-0 bg-gradient-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/10 rounded-2xl transition-all duration-500"></div>
 
       <div className="relative z-10">
-        <div className={`${stat.color} mb-4 inline-block`}>
-          <stat.icon className="h-12 w-12" strokeWidth={1.5} />
-        </div>
+        {/* icon removed for achievements */}
         
         <div className="mb-2">
           <span className="text-4xl md:text-5xl font-bold text-foreground">

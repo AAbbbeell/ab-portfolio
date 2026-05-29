@@ -37,8 +37,8 @@ const About = () => {
 
   const milestones = [
     { value: "5+", label: "Years of hands-on design practice" },
-    { value: "150+", label: "Projects launched across industries" },
-    { value: "120+", label: "Clients and collaborators supported" },
+    { value: "100+", label: "Projects launched across industries" },
+    { value: "70+", label: "Clients and collaborators supported" },
   ];
 
   return (
