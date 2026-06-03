@@ -21,4 +21,4 @@ const Footer = () => {
 };
 
 export default Footer;
-1
+12
