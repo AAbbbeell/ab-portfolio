@@ -1,4 +1,3 @@
-import bgHeroo from "@/assets/bg-heroo.jpeg";
 import { HeroButton } from "@/components/ui/hero-buttons";
 import Typing from "@/components/ui/Typing";
 
@@ -12,10 +11,10 @@ const Hero = () => {
       <div
         className="absolute inset-0 w-full h-full"
         style={{
-          backgroundImage: `url(${bgHeroo})`,
+          backgroundImage: "url('/website-background-abconnecttech.png')",
           backgroundSize: "cover",
           backgroundPosition: "center",
-          filter: "blur(3px)",
+          filter: "blur(1px)",
           zIndex: 0,
         }}
         aria-hidden="true"
