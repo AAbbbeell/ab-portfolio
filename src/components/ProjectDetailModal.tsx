@@ -31,7 +31,7 @@ const ProjectDetailModal = ({ project, isOpen, onClose }: ProjectDetailModalProp
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-h-[92vh] max-w-5xl overflow-y-auto rounded-2xl border border-border/70 bg-background p-0 sm:rounded-3xl">
+      <DialogContent className="max-h-[92vh] max-w-5xl overflow-y-auto rounded-2xl border border-border/70 bg-background p-0 sm:max-w-[50vw] sm:rounded-3xl">
         <DialogHeader className="border-b border-border/60 bg-card/60 p-4 sm:p-6 md:p-8">
           <div className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-border/60 bg-background/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:px-3 sm:text-xs sm:tracking-[0.18em]">
             Project Breakdown

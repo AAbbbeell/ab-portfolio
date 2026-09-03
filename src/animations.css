@@ -273,6 +273,26 @@
   transform: translateX(0);
 }
 
+.process-grid .process-card {
+  opacity: 0;
+  transform: translateY(90px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  transition-delay: var(--process-delay, 0ms);
+}
+
+.process-grid.is-visible .process-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-grid .process-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 .scroll-slide-right {
   opacity: 0;
   transform: translateX(50px);

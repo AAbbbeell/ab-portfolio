@@ -6,6 +6,7 @@ import About from "../components/About";
 import Services from "../components/Services";
 import Skills from "../components/Skills";
 import PortfolioPreview from "../components/PortfolioPreview";
+import SoftwareProjects from "../components/SoftwareProjects";
 import Process from "../components/Process";
 import Qualifications from "../components/Qualifications";
 import Testimonials from "../components/Testimonials";
@@ -50,6 +51,7 @@ const Index = () => {
         <About />
         <Services />
         <Skills />
+        <SoftwareProjects />
         <PortfolioPreview />
         <Process />
         <Qualifications />

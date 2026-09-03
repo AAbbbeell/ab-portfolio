@@ -2,7 +2,7 @@ import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const Process = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
-  const { ref: gridRef, isVisible: gridVisible } = useScrollReveal({ threshold: 0.1 });
+  const { ref: gridRef, isVisible: gridVisible } = useScrollReveal({ threshold: 0.1, triggerOnce: false });
 
   const steps = [
     {
@@ -46,12 +46,12 @@ const Process = () => {
         </div>
 
         <div className="max-w-6xl mx-auto">
-          <div ref={gridRef} className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 scroll-reveal ${gridVisible ? 'is-visible' : ''}`}>
+          <div ref={gridRef} className={`process-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 scroll-reveal ${gridVisible ? 'is-visible' : ''}`}>
             {steps.map((step, index) => (
               <div
                 key={index}
-                className="relative group"
-                style={{ animationDelay: `${index * 150}ms` }}
+                className="process-card relative group"
+                style={{ '--process-delay': `${index * 150}ms` } as React.CSSProperties}
               >
                 {/* Connecting line (hidden on mobile, visible on desktop) */}
                 {index < steps.length - 1 && (

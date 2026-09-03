@@ -34,14 +34,11 @@ const ProjectCTA = () => {
               </Button>
             </div>
             <div className="hidden md:flex justify-center items-center">
-              <div className="w-64 h-64 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center">
-                <div className="text-white text-center">
-                  <div className="w-32 h-32 rounded-full bg-white/20 mx-auto mb-4 flex items-center justify-center">
-                    <span className="text-6xl">👋</span>
-                  </div>
-                  <p className="text-sm font-medium">Let's work together</p>
-                </div>
-              </div>
+              <img
+                src="/cta-image-abconnecttech.png"
+                alt="Let's work together"
+                className="w-full max-w-sm h-64 object-contain"
+              />
             </div>
           </div>
         </div>
