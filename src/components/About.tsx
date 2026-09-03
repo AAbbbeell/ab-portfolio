@@ -39,6 +39,7 @@ const About = () => {
     { value: "5+", label: "Years of hands-on design practice" },
     { value: "100+", label: "Projects launched across industries" },
     { value: "70+", label: "Clients and collaborators supported" },
+    { value: "25+", label: "Brands brought to life" },
   ];
 
   return (
@@ -71,7 +72,7 @@ const About = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-4">
               {milestones.map((item) => (
                 <div key={item.label} className="rounded-2xl border border-border/60 bg-card/60 p-5 backdrop-blur-sm">
                   <p className="text-3xl font-extrabold text-primary">{item.value}</p>
@@ -80,11 +81,11 @@ const About = () => {
               ))}
             </div>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid grid-cols-2 gap-5 md:grid-cols-3">
               {principles.map((principle) => (
                 <article
                   key={principle.title}
-                  className="group rounded-2xl border border-border/60 bg-card/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-card"
+                  className="group rounded-2xl border border-border/60 bg-card/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-card last:col-span-2 md:last:col-span-1"
                 >
                   <principle.icon className="h-7 w-7 text-primary" strokeWidth={1.6} />
                   <h3 className="mt-4 text-base font-semibold">{principle.title}</h3>
@@ -95,46 +96,56 @@ const About = () => {
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="rounded-3xl border border-primary/25 bg-gradient-to-b from-primary/10 via-card/80 to-card/90 p-8 backdrop-blur-md lg:sticky lg:top-28">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/15 px-3 py-1.5">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Profile</span>
+            <div className="overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-b from-primary/10 via-card/80 to-card/90 backdrop-blur-md lg:sticky lg:top-28">
+              <div className="aspect-[16/7] w-full overflow-hidden border-b border-primary/20 bg-muted">
+                <img
+                  src="/profile-image.jpg"
+                  alt="Emeku Abel profile"
+                  className="h-full w-full object-cover"
+                />
               </div>
 
-              <h3 className="mt-5 text-3xl font-bold">Emeku Abel</h3>
-              <p className="mt-2 text-base text-muted-foreground">Creative Designer</p>
-
-              <div className="mt-6 rounded-2xl border border-border/60 bg-background/60 p-5">
-                <p className="text-sm uppercase tracking-[0.16em] text-muted-foreground">Core Competencies</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {competencies.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-primary"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+              <div className="p-8">
+                <div className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/15 px-3 py-1.5">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Profile</span>
                 </div>
-              </div>
 
-              <button
-                onClick={() => {
-                  if (isHomePage) {
-                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                    return;
-                  }
+                <h3 className="mt-5 text-3xl font-bold">Emeku Abel</h3>
+                <p className="mt-2 text-base text-muted-foreground">Creative Designer</p>
 
-                  void router.push('/contact');
-                }}
-                className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
-              >
-                Let&apos;s Work Together
-                <ArrowRight className="h-4 w-4" />
-              </button>
+                <div className="mt-6 rounded-2xl border border-border/60 bg-background/60 p-5">
+                  <p className="text-sm uppercase tracking-[0.16em] text-muted-foreground">Core Competencies</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {competencies.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-primary"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
 
-              <div className="mt-5 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                Available for freelance projects
+                <button
+                  onClick={() => {
+                    if (isHomePage) {
+                      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                      return;
+                    }
+
+                    void router.push('/contact');
+                  }}
+                  className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
+                >
+                  Let&apos;s Work Together
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+
+                <div className="mt-5 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                  Available for freelance projects
+                </div>
               </div>
             </div>
           </aside>
