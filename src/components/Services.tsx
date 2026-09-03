@@ -1,6 +1,7 @@
 import { Palette, MonitorSmartphone, Code, Megaphone, Video, Package, ArrowUpRight } from 'lucide-react';
 import { useRouter } from 'next/router';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { getImage } from '@/data/portfolioImages';
 import styles from './ServicesCardEffect.module.css';
 
 const tiles = Array.from({ length: 10 }, (_, i) => i + 1);
@@ -18,6 +19,7 @@ const Services = () => {
       description: 'Building responsive, performant web & mobile applications with modern technologies.',
       tags: ['React/Next.js', 'MERN Stack', 'Mobile Apps', 'APIs'],
       number: '01',
+      image: getImage('portfolio-3.jpg'),
     },
     {
       icon: Palette,
@@ -25,6 +27,7 @@ const Services = () => {
       description: 'Creating unique and memorable brand identities that capture your essence.',
       tags: ['Logo Design', 'Brand Guidelines', 'Visual Identity', 'Color Systems'],
       number: '02',
+      image: getImage('portfolio-1.jpg'),
     },
     {
       icon: MonitorSmartphone,
@@ -32,6 +35,7 @@ const Services = () => {
       description: 'Designing intuitive interfaces that provide exceptional user experiences.',
       tags: ['User Research', 'Wireframing', 'Prototyping', 'User Testing'],
       number: '03',
+      image: getImage('portfolio-4.jpg'),
     },
     {
       icon: Megaphone,
@@ -39,6 +43,7 @@ const Services = () => {
       description: 'Strategic marketing solutions to boost your online presence and reach.',
       tags: ['Social Media', 'Content Strategy', 'Analytics', 'Campaigns'],
       number: '04',
+      image: getImage('portfolio-5.jpg'),
     },
     {
       icon: Video,
@@ -46,6 +51,7 @@ const Services = () => {
       description: 'Eye-catching animations and motion graphics that bring your brand to life.',
       tags: ['Animation', 'Video Editing', 'Motion Design', 'VFX'],
       number: '05',
+      image: getImage('portfolio-6.jpg'),
     },
     {
       icon: Package,
@@ -53,6 +59,7 @@ const Services = () => {
       description: 'Professional print materials that make a lasting impression.',
       tags: ['Business Cards', 'Brochures', 'Packaging', 'Merch'],
       number: '06',
+      image: getImage('portfolio-2.jpg'),
     },
   ];
 
@@ -85,7 +92,7 @@ const Services = () => {
           {services.map((service, index) => (
             <div
               key={index}
-              className={`${styles.serviceFx} group relative rounded-3xl border border-border/50 bg-card/80 backdrop-blur-sm p-8 transition-all duration-500 hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-2 ${
+              className={`${styles.serviceFx} group relative overflow-hidden rounded-3xl border border-border/50 bg-card/80 backdrop-blur-sm transition-all duration-500 hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-2 ${
                 index === 0 ? 'md:col-span-2 lg:col-span-1' : ''
               }`}
               style={{ animationDelay: `${index * 80}ms` }}
@@ -110,34 +117,44 @@ const Services = () => {
               </div>
 
               <div className="relative z-10">
-                {/* Icon */}
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 group-hover:bg-primary group-hover:scale-110 transition-all duration-300 mb-6">
-                  <service.icon className="h-6 w-6 text-primary group-hover:text-primary-foreground transition-colors duration-300" strokeWidth={1.5} />
+                <div className="aspect-[16/9] overflow-hidden border-b border-border/50 bg-muted">
+                  <img
+                    src={service.image}
+                    alt={`${service.title} service preview`}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
 
-                {/* Title */}
-                <h3 className="text-xl font-bold mb-3 text-foreground">
-                  {service.title}
-                </h3>
+                <div className="p-8">
+                  {/* Icon */}
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 group-hover:bg-primary group-hover:scale-110 transition-all duration-300 mb-6">
+                    <service.icon className="h-6 w-6 text-primary group-hover:text-primary-foreground transition-colors duration-300" strokeWidth={1.5} />
+                  </div>
 
-                {/* Description */}
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  {service.description}
-                </p>
+                  {/* Title */}
+                  <h3 className="text-xl font-bold mb-3 text-foreground">
+                    {service.title}
+                  </h3>
 
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {service.tags.map((tag, tagIndex) => (
-                    <span
-                      key={tagIndex}
-                      className="inline-block px-3 py-1 text-xs font-medium rounded-full bg-muted/80 text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors duration-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  {/* Description */}
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                    {service.description}
+                  </p>
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {service.tags.map((tag, tagIndex) => (
+                      <span
+                        key={tagIndex}
+                        className="inline-block px-3 py-1 text-xs font-medium rounded-full bg-muted/80 text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors duration-300"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Learn more link */}
                 </div>
-
-                {/* Learn more link */}
               </div>
             </div>
           ))}
