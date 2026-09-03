@@ -37,6 +37,10 @@ const Navigation = () => {
     };
   }, [isHomePage]);
 
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [router.pathname]);
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: 'smooth' });
@@ -244,7 +248,7 @@ const Navigation = () => {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="mt-2 max-h-[calc(100vh-6rem)] w-full overflow-y-auto rounded-2xl border border-border/60 bg-background/95 p-2 shadow-xl backdrop-blur-md md:hidden">
+          <div className="mt-2 flex max-h-[calc(100vh-6rem)] w-full flex-col gap-1 overflow-y-auto rounded-2xl border border-border/60 bg-background/95 p-2 shadow-xl backdrop-blur-md md:hidden">
             {isHomePage ? (
               <>
                 {['Home', 'Work'].map((item) => (
