@@ -71,7 +71,7 @@ const About = () => {
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
               {milestones.map((item) => (
                 <div key={item.label} className="rounded-2xl border border-border/60 bg-card/60 p-5 backdrop-blur-sm">
                   <p className="text-3xl font-extrabold text-primary">{item.value}</p>
