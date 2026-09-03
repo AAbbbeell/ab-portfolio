@@ -2,9 +2,11 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ThemeToggle } from './ThemeToggle';
+import { Menu, X } from 'lucide-react';
 
 const Navigation = () => {
   const [hasPassedHero, setHasPassedHero] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const router = useRouter();
   const isHomePage = router.pathname === '/';
 
@@ -38,7 +40,10 @@ const Navigation = () => {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: 'smooth' });
+    setIsMobileMenuOpen(false);
   };
+
+  const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   const navChipBase =
     'relative px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-300';
@@ -211,7 +216,86 @@ const Navigation = () => {
               <ThemeToggle />
             </div>
           </div>
+
+          <div className="flex items-center gap-2 md:hidden">
+            <div
+              className={`rounded-full p-1.5 transition-all duration-300 ${
+                isHeroState
+                  ? 'border border-white/35 bg-white/10 hover:bg-white/20'
+                  : 'border border-border/50 bg-background/60 hover:bg-accent'
+              }`}
+            >
+              <ThemeToggle />
+            </div>
+            <button
+              type="button"
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen((open) => !open)}
+              className={`rounded-full border p-2 transition-colors ${
+                isHeroState
+                  ? 'border-white/35 bg-white/10 text-white hover:bg-white/20'
+                  : 'border-border/50 bg-background/60 text-foreground hover:bg-accent'
+              }`}
+            >
+              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
+
+        {isMobileMenuOpen && (
+          <div className="mt-2 flex flex-col gap-1 rounded-2xl border border-border/60 bg-background/95 p-2 shadow-xl backdrop-blur-md md:hidden">
+            {isHomePage ? (
+              <>
+                {['Home', 'Work'].map((item) => (
+                  <button
+                    key={item}
+                    onClick={() => scrollToSection(item.toLowerCase())}
+                    className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-foreground hover:bg-accent"
+                  >
+                    {item}
+                  </button>
+                ))}
+                <Link href="/about" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-foreground hover:bg-accent">
+                  About
+                </Link>
+                <Link href="/services" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-foreground hover:bg-accent">
+                  Services
+                </Link>
+                <Link href="/faq" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-foreground hover:bg-accent">
+                  FAQ
+                </Link>
+                <Link href="/contact" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-foreground hover:bg-accent">
+                  Contact
+                </Link>
+                <Link href="/projects" onClick={closeMobileMenu} className="rounded-xl bg-primary/15 px-4 py-3 text-sm font-semibold text-primary hover:bg-primary/20">
+                  All Projects
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link href="/" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-foreground hover:bg-accent">
+                  Home
+                </Link>
+                <Link href="/projects" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-foreground hover:bg-accent">
+                  Projects
+                </Link>
+                <Link href="/about" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-foreground hover:bg-accent">
+                  About
+                </Link>
+                <Link href="/services" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-foreground hover:bg-accent">
+                  Services
+                </Link>
+                <Link href="/faq" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-foreground hover:bg-accent">
+                  FAQ
+                </Link>
+                <Link href="/contact" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-foreground hover:bg-accent">
+                  Contact
+                </Link>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </nav>
   );
