@@ -19,7 +19,7 @@ const Services = () => {
       description: 'Building responsive, performant web & mobile applications with modern technologies.',
       tags: ['React/Next.js', 'MERN Stack', 'Mobile Apps', 'APIs'],
       number: '01',
-      image: getImage('portfolio-3.jpg'),
+      image: getImage('portfolio-1.jpg'),
     },
     {
       icon: Palette,
@@ -27,7 +27,7 @@ const Services = () => {
       description: 'Creating unique and memorable brand identities that capture your essence.',
       tags: ['Logo Design', 'Brand Guidelines', 'Visual Identity', 'Color Systems'],
       number: '02',
-      image: getImage('portfolio-1.jpg'),
+      image: getImage('portfolio-2.jpg'),
     },
     {
       icon: MonitorSmartphone,
@@ -35,7 +35,7 @@ const Services = () => {
       description: 'Designing intuitive interfaces that provide exceptional user experiences.',
       tags: ['User Research', 'Wireframing', 'Prototyping', 'User Testing'],
       number: '03',
-      image: getImage('portfolio-4.jpg'),
+      image: getImage('portfolio-3.jpg'),
     },
     {
       icon: Megaphone,
@@ -43,7 +43,7 @@ const Services = () => {
       description: 'Strategic marketing solutions to boost your online presence and reach.',
       tags: ['Social Media', 'Content Strategy', 'Analytics', 'Campaigns'],
       number: '04',
-      image: getImage('portfolio-5.jpg'),
+      image: getImage('portfolio-4.jpg'),
     },
     {
       icon: Video,
@@ -51,7 +51,7 @@ const Services = () => {
       description: 'Eye-catching animations and motion graphics that bring your brand to life.',
       tags: ['Animation', 'Video Editing', 'Motion Design', 'VFX'],
       number: '05',
-      image: getImage('portfolio-6.jpg'),
+      image: getImage('portfolio-5.jpg'),
     },
     {
       icon: Package,
@@ -59,7 +59,7 @@ const Services = () => {
       description: 'Professional print materials that make a lasting impression.',
       tags: ['Business Cards', 'Brochures', 'Packaging', 'Merch'],
       number: '06',
-      image: getImage('portfolio-2.jpg'),
+      image: getImage('portfolio-6.jpg'),
     },
   ];
 

@@ -1,9 +1,9 @@
-import portfolio1 from '@/assets/portfolio-1.jpg';
-import portfolio2 from '@/assets/portfolio-2.jpg';
-import portfolio3 from '@/assets/portfolio-3.jpg';
-import portfolio4 from '@/assets/portfolio-4.jpg';
-import portfolio5 from '@/assets/portfolio-5.jpg';
-import portfolio6 from '@/assets/portfolio-6.jpg';
+import portfolio1 from '@/assets/software-dev.jpg';
+import portfolio2 from '@/assets/branding.jpg';
+import portfolio3 from '@/assets/ui_ux.jpg';
+import portfolio4 from '@/assets/digital marketing.jpg';
+import portfolio5 from '@/assets/bg-heroo.jpeg';
+import portfolio6 from '@/assets/printing.jpg';
 
 type ImportedImage = { src: string } | string;
 
