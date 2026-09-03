@@ -207,7 +207,7 @@ const Navigation = () => {
               </>
             )}
             <div
-              className={`rounded-full p-1.5 transition-all duration-300 ${
+              className={`rounded-full p-0 transition-all duration-300 ${
                 isHeroState
                   ? 'border border-white/35 bg-white/10 hover:bg-white/20'
                   : 'border border-border/50 bg-background/60 hover:bg-accent'
@@ -219,7 +219,7 @@ const Navigation = () => {
 
           <div className="flex items-center gap-2 md:hidden">
             <div
-              className={`rounded-full p-1.5 transition-all duration-300 ${
+              className={`rounded-full p-0 transition-all duration-300 ${
                 isHeroState
                   ? 'border border-white/35 bg-white/10 hover:bg-white/20'
                   : 'border border-border/50 bg-background/60 hover:bg-accent'

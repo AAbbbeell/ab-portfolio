@@ -49,7 +49,7 @@ const Index = () => {
         <About />
         <Services />
         <Skills />
-        <SoftwareProjects />
+        {/* <SoftwareProjects /> */}
         <PortfolioPreview />
         <Process />
         <Qualifications />
