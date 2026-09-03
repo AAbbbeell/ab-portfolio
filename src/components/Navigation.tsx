@@ -53,22 +53,22 @@ const Navigation = () => {
     <nav
       className="fixed top-0 left-0 right-0 z-50 bg-transparent"
     >
-      <div className="container mx-auto px-6 py-4">
+      <div className="container mx-auto px-3 py-3 sm:px-6 sm:py-4">
         <div
-          className="flex items-center justify-between px-3 py-2 transition-all duration-300"
+          className="flex items-center justify-between px-1 py-1 transition-all duration-300 sm:px-3 sm:py-2"
         >
           <Link
             href="/"
-            className={`relative inline-flex items-center rounded-xl px-4 py-2 transition-all duration-300 ${
+            className={`relative inline-flex items-center rounded-xl px-2.5 py-2 transition-all duration-300 sm:px-4 ${
               isHeroState
                 ? 'border border-white/35 bg-white/10 text-white hover:bg-white/20'
                 : 'border border-border/50 bg-background/50 text-foreground hover:border-primary/40 hover:bg-accent/70'
             }`}
           >
-            <span className={`text-[11px] uppercase tracking-[0.25em] mr-3 ${isHeroState ? 'text-white/80' : 'text-primary/90'}`}>
+            <span className={`mr-2 text-[9px] uppercase tracking-[0.2em] sm:mr-3 sm:text-[11px] sm:tracking-[0.25em] ${isHeroState ? 'text-white/80' : 'text-primary/90'}`}>
               Studio
             </span>
-            <span className="font-bold text-lg leading-none">Abconnect</span>
+            <span className="text-base font-bold leading-none sm:text-sm">Abconnect</span>
           </Link>
 
           <div
@@ -244,7 +244,7 @@ const Navigation = () => {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="mt-2 flex flex-col gap-1 rounded-2xl border border-border/60 bg-background/95 p-2 shadow-xl backdrop-blur-md md:hidden">
+          <div className="mt-2 max-h-[calc(100vh-6rem)] w-full overflow-y-auto rounded-2xl border border-border/60 bg-background/95 p-2 shadow-xl backdrop-blur-md md:hidden">
             {isHomePage ? (
               <>
                 {['Home', 'Work'].map((item) => (
