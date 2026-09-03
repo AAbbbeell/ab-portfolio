@@ -97,9 +97,9 @@ const About = () => {
 
           <aside className="lg:col-span-5">
             <div className="overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-b from-primary/10 via-card/80 to-card/90 backdrop-blur-md lg:sticky lg:top-28">
-              <div className="aspect-[16/7] w-full overflow-hidden border-b border-primary/20 bg-muted">
+              <div className="aspect-[16/9] w-full overflow-hidden border-b border-primary/20 bg-muted">
                 <img
-                  src="/profile-image.jpg"
+                  src="/profile-image2.jpg"
                   alt="Emeku Abel profile"
                   className="h-full w-full object-cover"
                 />
