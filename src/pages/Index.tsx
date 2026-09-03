@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import Navigation from "../components/Navigation";
 import Hero from "../components/Hero";
-import Statistics from "../components/Statistics";
 import About from "../components/About";
 import Services from "../components/Services";
 import Skills from "../components/Skills";
@@ -47,7 +46,6 @@ const Index = () => {
       <main className="min-h-screen flex flex-col">
         <Navigation />
         <Hero />
-        <Statistics />
         <About />
         <Services />
         <Skills />
